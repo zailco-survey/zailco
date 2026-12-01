@@ -4,14 +4,11 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>استبيان قياس رضا العملاء — شركة الزيلعي (ZAILCO)</title>
-  <!-- خطوط Cairo و Tajawal للواجهة العربية -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&family=Tajawal:wght@400;500;700;800&display=swap" rel="stylesheet" />
-  <!-- مكتبة توليد QR Code مع مولد احتياطي مدمج -->
   <script src="https://cdn.jsdelivr.net/npm/qrcodejs@1.0.0/qrcode.min.js" defer></script>
   <style>
-    /* الهوية البصرية الخضراء لشركة الزيلعي (ZAILCO) */
     :root {
       --zailco-green-deep: #0f3b1e;
       --zailco-green: #1b5e2e;
@@ -29,795 +26,102 @@
       --shadow-sm: 0 2px 8px rgba(15, 59, 30, 0.08);
       --shadow-md: 0 8px 22px rgba(15, 59, 30, 0.12);
     }
-
-    * {
-      box-sizing: border-box;
-    }
-
-    body {
-      font-family: "Cairo", "Tajawal", sans-serif;
-      background: linear-gradient(180deg, #e7f3ea 0%, var(--bg) 55%, #f5fbf7 100%);
-      color: var(--text);
-      margin: 0;
-      padding: 16px;
-      line-height: 1.65;
-    }
-
-    .container {
-      max-width: 880px;
-      margin: 0 auto;
-      background: var(--card);
-      border-radius: 18px;
-      box-shadow: var(--shadow-md);
-      overflow: hidden;
-      border: 1.5px solid var(--border);
-    }
-
-    /* الترويسة والشعار */
-    .header {
-      background: linear-gradient(135deg, var(--zailco-green-deep) 0%, var(--zailco-green) 55%, var(--zailco-green-mid) 100%);
-      color: #ffffff;
-      padding: 26px 24px 24px;
-      text-align: center;
-      border-bottom: 4px solid var(--zailco-green-bright);
-    }
-
-    .logo-wrap {
-      width: 104px;
-      height: 104px;
-      margin: 0 auto 12px;
-      background: #ffffff;
-      border-radius: 50%;
-      padding: 6px;
-      border: 3px solid var(--zailco-green-bright);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      box-shadow: 0 6px 16px rgba(10, 36, 18, 0.3);
-      overflow: hidden;
-    }
-
-    .logo-wrap img {
-      width: 100%;
-      height: 100%;
-      object-fit: contain;
-      border-radius: 50%;
-    }
-
-    .header h1 {
-      margin: 0 0 8px;
-      font-size: 22px;
-      font-weight: 800;
-      color: #ffffff;
-    }
-
-    .header p {
-      margin: 0;
-      font-size: 13.5px;
-      color: #dcf7e5;
-      font-weight: 700;
-    }
-
-    /* الرسالة الترحيبية */
-    .welcome-box {
-      background: linear-gradient(to left, var(--zailco-green-soft), var(--zailco-green-tint));
-      border-bottom: 1px solid var(--border);
-      padding: 16px 22px;
-      font-size: 14px;
-      font-weight: 600;
-      color: #0b1f12;
-      text-align: justify;
-      border-right: 5px solid var(--zailco-green);
-    }
-
-    /* تبويبات المنتجات العشرة وشريط المراجعة */
-    .tabs-wrapper {
-      background: #eaf6ee;
-      border-bottom: 2px solid var(--border);
-      padding: 14px 16px 16px;
-    }
-
-    .tabs-hint {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      justify-content: space-between;
-      gap: 8px;
-      font-size: 12.5px;
-      font-weight: 800;
-      color: var(--zailco-green-deep);
-      margin-bottom: 10px;
-    }
-
-    .tabs {
-      display: grid;
-      grid-template-columns: repeat(5, 1fr);
-      gap: 8px;
-    }
-
-    .tab-btn {
-      padding: 10px 8px;
-      border: 1.5px solid var(--zailco-mint-border);
-      border-radius: 12px;
-      background: #ffffff;
-      font-family: inherit;
-      font-size: 12.5px;
-      font-weight: 800;
-      color: var(--zailco-green-deep);
-      cursor: pointer;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      gap: 3px;
-      text-align: center;
-      transition: all 0.2s ease;
-      box-shadow: var(--shadow-sm);
-    }
-
-    .tab-btn .tab-emoji {
-      font-size: 18px;
-      line-height: 1.1;
-      transition: transform 0.2s ease;
-    }
-
-    .tab-btn .tab-sub {
-      font-size: 10px;
-      font-weight: 600;
-      color: var(--muted);
-      line-height: 1.2;
-    }
-
-    .tab-btn .tab-status-chip {
-      margin-top: 2px;
-      font-size: 10px;
-      font-weight: 800;
-      padding: 2px 7px;
-      border-radius: 999px;
-      background: #edf7f0;
-      color: var(--zailco-green);
-      border: 1px solid #c6e6cf;
-      line-height: 1.3;
-    }
-
-    .tab-btn.has-custom {
-      border-color: var(--zailco-green-bright);
-      background: #f7fcf8;
-    }
-
-    .tab-btn.has-custom .tab-status-chip {
-      background: #dff5e6;
-      color: var(--zailco-green-deep);
-      border-color: #7cc994;
-    }
-
-    .tab-btn:hover {
-      background: var(--zailco-green-soft);
-      border-color: var(--zailco-green-bright);
-      transform: translateY(-2px);
-    }
-
-    .tab-btn:hover .tab-emoji {
-      transform: scale(1.1);
-    }
-
-    .tab-btn.active {
-      background: linear-gradient(135deg, var(--zailco-green), var(--zailco-green-mid));
-      border-color: var(--zailco-green-deep);
-      color: #ffffff;
-      box-shadow: 0 8px 18px rgba(22, 91, 43, 0.28);
-      transform: translateY(-2px);
-    }
-
-    .tab-btn.active .tab-sub {
-      color: #dcf7e5;
-    }
-
-    .tab-btn.active .tab-status-chip {
-      background: rgba(255, 255, 255, 0.2);
-      color: #ffffff;
-      border-color: rgba(255, 255, 255, 0.35);
-    }
-
-    /* شريط المنتجات المقيّمة وتحديد المنتجات المشمولة في التقرير الموحد */
-    .report-scope-box {
-      margin-top: 12px;
-      background: #ffffff;
-      border: 1.5px solid var(--zailco-mint-border);
-      border-radius: 14px;
-      padding: 12px 14px;
-      box-shadow: var(--shadow-sm);
-    }
-
-    .report-scope-top {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      justify-content: space-between;
-      gap: 8px;
-      margin-bottom: 10px;
-      font-size: 12.5px;
-      font-weight: 800;
-      color: var(--zailco-green-deep);
-    }
-
-    .scope-actions {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 6px;
-    }
-
-    .scope-mini-btn {
-      border: 1px solid var(--zailco-mint-border);
-      background: var(--zailco-green-tint);
-      color: var(--zailco-green-deep);
-      font-family: inherit;
-      font-size: 11px;
-      font-weight: 800;
-      padding: 4px 10px;
-      border-radius: 8px;
-      cursor: pointer;
-      transition: all 0.15s ease;
-    }
-
-    .scope-mini-btn:hover {
-      background: var(--zailco-green-soft);
-      border-color: var(--zailco-green);
-    }
-
-    .scope-chips {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 7px;
-    }
-
-    .scope-chip {
-      display: inline-flex;
-      align-items: center;
-      gap: 5px;
-      padding: 5px 10px;
-      border-radius: 999px;
-      border: 1.5px solid var(--zailco-mint-border);
-      background: #f9fdfb;
-      color: var(--text);
-      font-size: 11.5px;
-      font-weight: 700;
-      cursor: pointer;
-      user-select: none;
-      transition: all 0.15s ease;
-    }
-
-    .scope-chip input[type="checkbox"] {
-      accent-color: var(--zailco-green);
-      width: 14px;
-      height: 14px;
-      cursor: pointer;
-      margin: 0;
-    }
-
-    .scope-chip.selected {
-      background: var(--zailco-green-soft);
-      border-color: var(--zailco-green);
-      color: var(--zailco-green-deep);
-      box-shadow: 0 2px 6px rgba(22, 91, 43, 0.12);
-    }
-
-    .evaluated-summary-strip {
-      margin-top: 9px;
-      padding-top: 8px;
-      border-top: 1px dashed var(--zailco-mint-border);
-      font-size: 11.5px;
-      font-weight: 700;
-      color: var(--muted);
-    }
-
-    /* محتوى الاستبيان */
-    .content {
-      padding: 22px 24px;
-      background: #ffffff;
-    }
-
-    .meta-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
-      gap: 14px;
-      margin-bottom: 18px;
-      background: var(--zailco-green-tint);
-      padding: 16px;
-      border-radius: 14px;
-      border: 1px solid var(--border);
-    }
-
-    .field label {
-      display: block;
-      font-size: 13px;
-      font-weight: 800;
-      margin-bottom: 6px;
-      color: var(--zailco-green-deep);
-    }
-
-    .field input,
-    .field textarea {
-      width: 100%;
-      padding: 10px 12px;
-      border: 1.5px solid var(--zailco-mint-border);
-      border-radius: 10px;
-      font-family: inherit;
-      font-size: 14px;
-      background: #ffffff;
-      color: var(--text);
-      transition: border-color 0.2s, box-shadow 0.2s;
-    }
-
-    .field input:focus,
-    .field textarea:focus {
-      outline: none;
-      border-color: var(--zailco-green);
-      box-shadow: 0 0 0 3px rgba(27, 94, 46, 0.15);
-    }
-
-    /* شريط التقدم وأزرار التحكم السريع */
-    .progress-card {
-      background: #f6fcf8;
-      border: 1px solid var(--zailco-mint-border);
-      border-radius: 12px;
-      padding: 12px 15px;
-      margin-bottom: 18px;
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      justify-content: space-between;
-      gap: 10px;
-    }
-
-    .progress-meta {
-      flex: 1 1 240px;
-    }
-
-    .progress-label-row {
-      display: flex;
-      justify-content: space-between;
-      font-size: 12.5px;
-      font-weight: 800;
-      color: var(--zailco-green-deep);
-      margin-bottom: 6px;
-    }
-
-    .progress-track {
-      height: 9px;
-      background: #dceee2;
-      border-radius: 999px;
-      overflow: hidden;
-    }
-
-    .progress-fill {
-      height: 100%;
-      width: 0%;
-      background: linear-gradient(90deg, var(--zailco-green), var(--zailco-green-bright));
-      border-radius: 999px;
-      transition: width 0.25s ease;
-    }
-
-    .progress-actions {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 8px;
-    }
-
-    .quick-default-btn {
-      background: #ffffff;
-      color: var(--zailco-green-deep);
-      border: 1.5px solid var(--zailco-mint-border);
-      border-radius: 10px;
-      padding: 8px 12px;
-      font-family: inherit;
-      font-size: 12px;
-      font-weight: 800;
-      cursor: pointer;
-      transition: all 0.15s ease;
-    }
-
-    .quick-default-btn:hover {
-      background: var(--zailco-green-soft);
-      border-color: var(--zailco-green);
-    }
-
-    /* المحاور والبنود */
-    .axis-block {
-      margin-bottom: 20px;
-      border: 1px solid var(--border);
-      border-radius: 14px;
-      overflow: hidden;
-      background: #ffffff;
-      box-shadow: var(--shadow-sm);
-    }
-
-    .axis-title {
-      background: linear-gradient(to left, var(--zailco-green-soft), var(--zailco-green-tint));
-      color: #092612;
-      padding: 12px 16px;
-      font-weight: 800;
-      font-size: 15px;
-      border-bottom: 1px solid var(--border);
-      border-right: 5px solid var(--zailco-green);
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 8px;
-    }
-
-    .axis-title .axis-heading {
-      display: flex;
-      align-items: center;
-      gap: 7px;
-    }
-
-    .axis-title .axis-count {
-      font-size: 12px;
-      color: var(--zailco-green);
-      background: #ffffff;
-      padding: 2px 10px;
-      border-radius: 999px;
-      border: 1px solid var(--zailco-mint-border);
-      white-space: nowrap;
-    }
-
-    .question-row {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 14px;
-      padding: 12px 15px;
-      border-bottom: 1px solid #e7f3ea;
-      transition: background-color 0.15s ease;
-    }
-
-    .question-row:hover {
-      background-color: #f8fcf9;
-    }
-
-    .question-row:last-child {
-      border-bottom: none;
-    }
-
-    .question-row.unanswered-highlight {
-      background-color: #fff8e6;
-      box-shadow: inset 4px 0 0 #d97706;
-    }
-
-    .q-label {
-      font-size: 14px;
-      font-weight: 700;
-      color: #0b1f12;
-      display: flex;
-      align-items: center;
-      gap: 8px;
-    }
-
-    .q-num {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      min-width: 24px;
-      height: 24px;
-      border-radius: 50%;
-      background: var(--zailco-green-soft);
-      color: var(--zailco-green-deep);
-      border: 1px solid var(--zailco-mint-border);
-      font-size: 12px;
-      font-weight: 800;
-      flex-shrink: 0;
-    }
-
-    .rating-panel {
-      display: flex;
-      flex-direction: column;
-      align-items: flex-end;
-      gap: 4px;
-      flex-shrink: 0;
-    }
-
-    .rating-group {
-      display: flex;
-      gap: 6px;
-    }
-
-    .rating-group input[type="radio"] {
-      display: none;
-    }
-
-    .rating-group label {
-      width: 40px;
-      height: 32px;
-      border-radius: 999px;
-      border: 1.5px solid var(--zailco-mint-border);
-      background: #ffffff;
-      color: var(--zailco-green-deep);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      font-size: 13.5px;
-      font-weight: 800;
-      cursor: pointer;
-      user-select: none;
-      transition: all 0.15s ease;
-    }
-
-    .rating-group label:hover {
-      border-color: var(--zailco-green);
-      background: var(--zailco-green-soft);
-      transform: translateY(-1px);
-    }
-
-    .rating-group input[type="radio"][value="1"]:checked + label {
-      background: #c62828;
-      border-color: #8e0000;
-      color: #ffffff;
-    }
-
-    .rating-group input[type="radio"][value="2"]:checked + label {
-      background: #ef6c00;
-      border-color: #b53d00;
-      color: #ffffff;
-    }
-
-    .rating-group input[type="radio"][value="3"]:checked + label {
-      background: #2e7d32;
-      border-color: #1b5e20;
-      color: #ffffff;
-    }
-
-    .rating-group input[type="radio"][value="4"]:checked + label {
-      background: #1b5e2e;
-      border-color: #0f3b1e;
-      color: #ffffff;
-    }
-
-    .rating-group input[type="radio"][value="5"]:checked + label {
-      background: #0f3b1e;
-      border-color: #071e0f;
-      color: #ffffff;
-    }
-
-    .score-caption {
-      font-size: 11px;
-      font-weight: 700;
-      color: var(--muted);
-    }
-
-    .score-caption.pending {
-      color: #7c6218;
-    }
-
-    /* لوحة الإحصاءات */
-    .stats-bar {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 12px;
-      background: linear-gradient(135deg, var(--zailco-green-soft), var(--zailco-green-tint));
-      border: 1px solid var(--zailco-mint-border);
-      border-top: 3px solid var(--zailco-green);
-      border-radius: 14px;
-      padding: 16px;
-      text-align: center;
-      margin: 20px 0 16px;
-    }
-
-    .stat-val {
-      font-size: 22px;
-      font-weight: 800;
-      color: #092612;
-    }
-
-    .stat-lbl {
-      font-size: 12px;
-      font-weight: 700;
-      color: var(--muted);
-      margin-top: 2px;
-    }
-
-    /* بطاقة باركود الوصول السريع */
-    .qr-section {
-      margin: 18px 0;
-      background: linear-gradient(135deg, #f4fbf6, #ffffff);
-      border: 1.5px solid var(--zailco-mint-border);
-      border-radius: 14px;
-      padding: 18px;
-      text-align: center;
-      box-shadow: var(--shadow-sm);
-    }
-
-    .qr-section h2 {
-      margin: 0 0 6px;
-      font-size: 16px;
-      font-weight: 800;
-      color: var(--zailco-green-deep);
-    }
-
-    .qr-section p {
-      margin: 0 0 12px;
-      font-size: 12.5px;
-      font-weight: 600;
-      color: var(--muted);
-    }
-
-    .qr-active-badge {
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-      background: var(--zailco-green-soft);
-      color: var(--zailco-green-deep);
-      border: 1px solid var(--zailco-mint-border);
-      padding: 4px 12px;
-      border-radius: 999px;
-      font-size: 12px;
-      font-weight: 800;
-      margin-bottom: 12px;
-    }
-
-    .qr-box-card {
-      display: inline-flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      background: #ffffff;
-      border: 1.5px solid var(--zailco-mint-border);
-      border-radius: 14px;
-      padding: 14px;
-      box-shadow: 0 4px 12px rgba(15, 59, 30, 0.08);
-    }
-
-    #qrcodeRenderArea {
-      width: 176px;
-      height: 176px;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-    }
-
-    .qr-card-caption {
-      margin-top: 8px;
-      font-size: 11.5px;
-      font-weight: 800;
-      color: var(--zailco-green-deep);
-    }
-
-    /* أزرار الإرسال وإعادة الضبط في نهاية الصفحة */
-    .actions {
-      display: grid;
-      grid-template-columns: 1fr auto;
-      gap: 10px;
-      margin-top: 16px;
-    }
-
-    .btn {
-      padding: 14px 18px;
-      border: none;
-      border-radius: 12px;
-      font-family: inherit;
-      font-size: 14.5px;
-      font-weight: 800;
-      cursor: pointer;
-      color: #ffffff;
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      gap: 8px;
-      transition: transform 0.15s ease, opacity 0.2s ease, box-shadow 0.2s ease;
-    }
-
-    .btn:hover:not(:disabled) {
-      opacity: 0.96;
-      transform: translateY(-1px);
-    }
-
-    .btn:disabled {
-      opacity: 0.65;
-      cursor: not-allowed;
-    }
-
-    .btn-wa {
-      background: linear-gradient(135deg, var(--zailco-green), var(--wa-green));
-      box-shadow: 0 5px 14px rgba(18, 140, 126, 0.28);
-    }
-
-    .btn-reset {
-      background: #ffffff;
-      color: var(--zailco-green-deep);
-      border: 1.5px solid var(--zailco-mint-border);
-      padding: 14px 16px;
-      font-size: 13.5px;
-    }
-
-    .btn-reset:hover:not(:disabled) {
-      background: var(--zailco-green-soft);
-      border-color: var(--zailco-green);
-    }
-
-    .status-msg {
-      margin-top: 12px;
-      padding: 11px 14px;
-      border-radius: 10px;
-      font-size: 13px;
-      display: none;
-      text-align: center;
-      font-weight: 800;
-    }
-
-    .status-ok {
-      display: block;
-      background: #dff5e6;
-      color: var(--zailco-green-deep);
-      border: 1px solid #7ec896;
-    }
-
-    .status-warn {
-      display: block;
-      background: #fef8e4;
-      color: #6b4e00;
-      border: 1px solid #e6c86e;
-    }
-
-    /* التذييل الرسمي */
-    .footer-box {
-      background: linear-gradient(to left, var(--zailco-green-soft), #daf0e1);
-      border-top: 2px solid var(--zailco-green-bright);
-      padding: 16px 22px;
-      text-align: center;
-      font-size: 14px;
-      font-weight: 800;
-      color: var(--zailco-green-deep);
-      line-height: 1.7;
-    }
-
-    .footer-box span.sub-dept {
-      display: block;
-      margin-top: 2px;
-      color: var(--zailco-green);
-      font-size: 13.5px;
-    }
-
-    @media (max-width: 780px) {
-      .tabs {
-        grid-template-columns: repeat(2, 1fr);
-      }
-    }
-
-    @media (max-width: 600px) {
-      body {
-        padding: 10px;
-      }
-      .content {
-        padding: 16px 14px;
-      }
-      .question-row {
-        flex-direction: column;
-        align-items: flex-start;
-      }
-      .rating-panel {
-        align-items: flex-start;
-        width: 100%;
-      }
-      .rating-group {
-        width: 100%;
-        justify-content: space-between;
-      }
-      .rating-group label {
-        flex: 1;
-        max-width: 54px;
-      }
-      .stats-bar {
-        grid-template-columns: 1fr;
-      }
-      .actions {
-        grid-template-columns: 1fr;
-      }
-    }
+    * { box-sizing: border-box; }
+    body { font-family: "Cairo", "Tajawal", sans-serif; background: linear-gradient(180deg, #e7f3ea 0%, var(--bg) 55%, #f5fbf7 100%); color: var(--text); margin: 0; padding: 16px; line-height: 1.65; }
+    .container { max-width: 880px; margin: 0 auto; background: var(--card); border-radius: 18px; box-shadow: var(--shadow-md); overflow: hidden; border: 1.5px solid var(--border); }
+    .header { background: linear-gradient(135deg, var(--zailco-green-deep) 0%, var(--zailco-green) 55%, var(--zailco-green-mid) 100%); color: #ffffff; padding: 26px 24px 24px; text-align: center; border-bottom: 4px solid var(--zailco-green-bright); }
+    .logo-wrap { width: 104px; height: 104px; margin: 0 auto 12px; background: #ffffff; border-radius: 50%; padding: 6px; border: 3px solid var(--zailco-green-bright); display: flex; align-items: center; justify-content: center; box-shadow: 0 6px 16px rgba(10, 36, 18, 0.3); overflow: hidden; }
+    .logo-wrap img { width: 100%; height: 100%; object-fit: contain; border-radius: 50%; }
+    .header h1 { margin: 0 0 8px; font-size: 22px; font-weight: 800; color: #ffffff; }
+    .header p { margin: 0; font-size: 13.5px; color: #dcf7e5; font-weight: 700; }
+    .welcome-box { background: linear-gradient(to left, var(--zailco-green-soft), var(--zailco-green-tint)); border-bottom: 1px solid var(--border); padding: 16px 22px; font-size: 14px; font-weight: 600; color: #0b1f12; text-align: justify; border-right: 5px solid var(--zailco-green); }
+    .tabs-wrapper { background: #eaf6ee; border-bottom: 2px solid var(--border); padding: 14px 16px 16px; }
+    .tabs-hint { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px; font-size: 12.5px; font-weight: 800; color: var(--zailco-green-deep); margin-bottom: 10px; }
+    .tabs { display: grid; grid-template-columns: repeat(5, 1fr); gap: 8px; }
+    .tab-btn { padding: 10px 8px; border: 1.5px solid var(--zailco-mint-border); border-radius: 12px; background: #ffffff; font-family: inherit; font-size: 12.5px; font-weight: 800; color: var(--zailco-green-deep); cursor: pointer; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 3px; text-align: center; transition: all 0.2s ease; box-shadow: var(--shadow-sm); }
+    .tab-btn .tab-emoji { font-size: 18px; line-height: 1.1; transition: transform 0.2s ease; }
+    .tab-btn .tab-sub { font-size: 10px; font-weight: 600; color: var(--muted); line-height: 1.2; }
+    .tab-btn .tab-status-chip { margin-top: 2px; font-size: 10px; font-weight: 800; padding: 2px 7px; border-radius: 999px; background: #edf7f0; color: var(--zailco-green); border: 1px solid #c6e6cf; line-height: 1.3; }
+    .tab-btn.has-custom { border-color: var(--zailco-green-bright); background: #f7fcf8; }
+    .tab-btn.has-custom .tab-status-chip { background: #dff5e6; color: var(--zailco-green-deep); border-color: #7cc994; }
+    .tab-btn:hover { background: var(--zailco-green-soft); border-color: var(--zailco-green-bright); transform: translateY(-2px); }
+    .tab-btn:hover .tab-emoji { transform: scale(1.1); }
+    .tab-btn.active { background: linear-gradient(135deg, var(--zailco-green), var(--zailco-green-mid)); border-color: var(--zailco-green-deep); color: #ffffff; box-shadow: 0 8px 18px rgba(22, 91, 43, 0.28); transform: translateY(-2px); }
+    .tab-btn.active .tab-sub { color: #dcf7e5; }
+    .tab-btn.active .tab-status-chip { background: rgba(255, 255, 255, 0.2); color: #ffffff; border-color: rgba(255, 255, 255, 0.35); }
+    .report-scope-box { margin-top: 12px; background: #ffffff; border: 1.5px solid var(--zailco-mint-border); border-radius: 14px; padding: 12px 14px; box-shadow: var(--shadow-sm); }
+    .report-scope-top { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 10px; font-size: 12.5px; font-weight: 800; color: var(--zailco-green-deep); }
+    .scope-actions { display: flex; flex-wrap: wrap; gap: 6px; }
+    .scope-mini-btn { border: 1px solid var(--zailco-mint-border); background: var(--zailco-green-tint); color: var(--zailco-green-deep); font-family: inherit; font-size: 11px; font-weight: 800; padding: 4px 10px; border-radius: 8px; cursor: pointer; transition: all 0.15s ease; }
+    .scope-mini-btn:hover { background: var(--zailco-green-soft); border-color: var(--zailco-green); }
+    .scope-chips { display: flex; flex-wrap: wrap; gap: 7px; }
+    .scope-chip { display: inline-flex; align-items: center; gap: 5px; padding: 5px 10px; border-radius: 999px; border: 1.5px solid var(--zailco-mint-border); background: #f9fdfb; color: var(--text); font-size: 11.5px; font-weight: 700; cursor: pointer; user-select: none; transition: all 0.15s ease; }
+    .scope-chip input[type="checkbox"] { accent-color: var(--zailco-green); width: 14px; height: 14px; cursor: pointer; margin: 0; }
+    .scope-chip.selected { background: var(--zailco-green-soft); border-color: var(--zailco-green); color: var(--zailco-green-deep); box-shadow: 0 2px 6px rgba(22, 91, 43, 0.12); }
+    .evaluated-summary-strip { margin-top: 9px; padding-top: 8px; border-top: 1px dashed var(--zailco-mint-border); font-size: 11.5px; font-weight: 700; color: var(--muted); }
+    .content { padding: 22px 24px; background: #ffffff; }
+    .meta-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 14px; margin-bottom: 18px; background: var(--zailco-green-tint); padding: 16px; border-radius: 14px; border: 1px solid var(--border); }
+    .field label { display: block; font-size: 13px; font-weight: 800; margin-bottom: 6px; color: var(--zailco-green-deep); }
+    .field input, .field textarea { width: 100%; padding: 10px 12px; border: 1.5px solid var(--zailco-mint-border); border-radius: 10px; font-family: inherit; font-size: 14px; background: #ffffff; color: var(--text); transition: border-color 0.2s, box-shadow 0.2s; }
+    .field input:focus, .field textarea:focus { outline: none; border-color: var(--zailco-green); box-shadow: 0 0 0 3px rgba(27, 94, 46, 0.15); }
+    .progress-card { background: #f6fcf8; border: 1px solid var(--zailco-mint-border); border-radius: 12px; padding: 12px 15px; margin-bottom: 18px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px; }
+    .progress-meta { flex: 1 1 240px; }
+    .progress-label-row { display: flex; justify-content: space-between; font-size: 12.5px; font-weight: 800; color: var(--zailco-green-deep); margin-bottom: 6px; }
+    .progress-track { height: 9px; background: #dceee2; border-radius: 999px; overflow: hidden; }
+    .progress-fill { height: 100%; width: 0%; background: linear-gradient(90deg, var(--zailco-green), var(--zailco-green-bright)); border-radius: 999px; transition: width 0.25s ease; }
+    .progress-actions { display: flex; flex-wrap: wrap; gap: 8px; }
+    .quick-default-btn { background: #ffffff; color: var(--zailco-green-deep); border: 1.5px solid var(--zailco-mint-border); border-radius: 10px; padding: 8px 12px; font-family: inherit; font-size: 12px; font-weight: 800; cursor: pointer; transition: all 0.15s ease; }
+    .quick-default-btn:hover { background: var(--zailco-green-soft); border-color: var(--zailco-green); }
+    .axis-block { margin-bottom: 20px; border: 1px solid var(--border); border-radius: 14px; overflow: hidden; background: #ffffff; box-shadow: var(--shadow-sm); }
+    .axis-title { background: linear-gradient(to left, var(--zailco-green-soft), var(--zailco-green-tint)); color: #092612; padding: 12px 16px; font-weight: 800; font-size: 15px; border-bottom: 1px solid var(--border); border-right: 5px solid var(--zailco-green); display: flex; justify-content: space-between; align-items: center; gap: 8px; }
+    .axis-title .axis-heading { display: flex; align-items: center; gap: 7px; }
+    .axis-title .axis-count { font-size: 12px; color: var(--zailco-green); background: #ffffff; padding: 2px 10px; border-radius: 999px; border: 1px solid var(--zailco-mint-border); white-space: nowrap; }
+    .question-row { display: flex; justify-content: space-between; align-items: center; gap: 14px; padding: 12px 15px; border-bottom: 1px solid #e7f3ea; transition: background-color 0.15s ease; }
+    .question-row:hover { background-color: #f8fcf9; }
+    .question-row:last-child { border-bottom: none; }
+    .question-row.unanswered-highlight { background-color: #fff8e6; box-shadow: inset 4px 0 0 #d97706; }
+    .q-label { font-size: 14px; font-weight: 700; color: #0b1f12; display: flex; align-items: center; gap: 8px; }
+    .q-num { display: inline-flex; align-items: center; justify-content: center; min-width: 24px; height: 24px; border-radius: 50%; background: var(--zailco-green-soft); color: var(--zailco-green-deep); border: 1px solid var(--zailco-mint-border); font-size: 12px; font-weight: 800; flex-shrink: 0; }
+    .rating-panel { display: flex; flex-direction: column; align-items: flex-end; gap: 4px; flex-shrink: 0; }
+    .rating-group { display: flex; gap: 6px; }
+    .rating-group input[type="radio"] { display: none; }
+    .rating-group label { width: 40px; height: 32px; border-radius: 999px; border: 1.5px solid var(--zailco-mint-border); background: #ffffff; color: var(--zailco-green-deep); display: flex; align-items: center; justify-content: center; font-size: 13.5px; font-weight: 800; cursor: pointer; user-select: none; transition: all 0.15s ease; }
+    .rating-group label:hover { border-color: var(--zailco-green); background: var(--zailco-green-soft); transform: translateY(-1px); }
+    .rating-group input[type="radio"][value="1"]:checked + label { background: #c62828; border-color: #8e0000; color: #ffffff; }
+    .rating-group input[type="radio"][value="2"]:checked + label { background: #ef6c00; border-color: #b53d00; color: #ffffff; }
+    .rating-group input[type="radio"][value="3"]:checked + label { background: #2e7d32; border-color: #1b5e20; color: #ffffff; }
+    .rating-group input[type="radio"][value="4"]:checked + label { background: #1b5e2e; border-color: #0f3b1e; color: #ffffff; }
+    .rating-group input[type="radio"][value="5"]:checked + label { background: #0f3b1e; border-color: #071e0f; color: #ffffff; }
+    .score-caption { font-size: 11px; font-weight: 700; color: var(--muted); }
+    .score-caption.pending { color: #7c6218; }
+    .stats-bar { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; background: linear-gradient(135deg, var(--zailco-green-soft), var(--zailco-green-tint)); border: 1px solid var(--zailco-mint-border); border-top: 3px solid var(--zailco-green); border-radius: 14px; padding: 16px; text-align: center; margin: 20px 0 16px; }
+    .stat-val { font-size: 22px; font-weight: 800; color: #092612; }
+    .stat-lbl { font-size: 12px; font-weight: 700; color: var(--muted); margin-top: 2px; }
+    .qr-section { margin: 18px 0; background: linear-gradient(135deg, #f4fbf6, #ffffff); border: 1.5px solid var(--zailco-mint-border); border-radius: 14px; padding: 18px; text-align: center; box-shadow: var(--shadow-sm); }
+    .qr-section h2 { margin: 0 0 6px; font-size: 16px; font-weight: 800; color: var(--zailco-green-deep); }
+    .qr-section p { margin: 0 0 12px; font-size: 12.5px; font-weight: 600; color: var(--muted); }
+    .qr-active-badge { display: inline-flex; align-items: center; gap: 6px; background: var(--zailco-green-soft); color: var(--zailco-green-deep); border: 1px solid var(--zailco-mint-border); padding: 4px 12px; border-radius: 999px; font-size: 12px; font-weight: 800; margin-bottom: 12px; }
+    .qr-box-card { display: inline-flex; flex-direction: column; align-items: center; justify-content: center; background: #ffffff; border: 1.5px solid var(--zailco-mint-border); border-radius: 14px; padding: 14px; box-shadow: 0 4px 12px rgba(15, 59, 30, 0.08); }
+    #qrcodeRenderArea { width: 176px; height: 176px; display: flex; align-items: center; justify-content: center; }
+    .qr-card-caption { margin-top: 8px; font-size: 11.5px; font-weight: 800; color: var(--zailco-green-deep); }
+    .actions { display: grid; grid-template-columns: 1fr auto; gap: 10px; margin-top: 16px; }
+    .btn { padding: 14px 18px; border: none; border-radius: 12px; font-family: inherit; font-size: 14.5px; font-weight: 800; cursor: pointer; color: #ffffff; display: inline-flex; align-items: center; justify-content: center; gap: 8px; transition: transform 0.15s ease, opacity 0.2s ease, box-shadow 0.2s ease; }
+    .btn:hover:not(:disabled) { opacity: 0.96; transform: translateY(-1px); }
+    .btn:disabled { opacity: 0.65; cursor: not-allowed; }
+    .btn-wa { background: linear-gradient(135deg, var(--zailco-green), var(--wa-green)); box-shadow: 0 5px 14px rgba(18, 140, 126, 0.28); }
+    .btn-reset { background: #ffffff; color: var(--zailco-green-deep); border: 1.5px solid var(--zailco-mint-border); padding: 14px 16px; font-size: 13.5px; }
+    .btn-reset:hover:not(:disabled) { background: var(--zailco-green-soft); border-color: var(--zailco-green); }
+    .status-msg { margin-top: 12px; padding: 11px 14px; border-radius: 10px; font-size: 13px; display: none; text-align: center; font-weight: 800; }
+    .status-ok { display: block; background: #dff5e6; color: var(--zailco-green-deep); border: 1px solid #7ec896; }
+    .status-warn { display: block; background: #fef8e4; color: #6b4e00; border: 1px solid #e6c86e; }
+    .footer-box { background: linear-gradient(to left, var(--zailco-green-soft), #daf0e1); border-top: 2px solid var(--zailco-green-bright); padding: 16px 22px; text-align: center; font-size: 14px; font-weight: 800; color: var(--zailco-green-deep); line-height: 1.7; }
+    .footer-box span.sub-dept { display: block; margin-top: 2px; color: var(--zailco-green); font-size: 13.5px; }
+    @media (max-width: 780px) { .tabs { grid-template-columns: repeat(2, 1fr); } }
+    @media (max-width: 600px) { body { padding: 10px; } .content { padding: 16px 14px; } .question-row { flex-direction: column; align-items: flex-start; } .rating-panel { align-items: flex-start; width: 100%; } .rating-group { width: 100%; justify-content: space-between; } .rating-group label { flex: 1; max-width: 54px; } .stats-bar { grid-template-columns: 1fr; } .actions { grid-template-columns: 1fr; } }
   </style>
 </head>
 <body>
   <div class="container">
-    <!-- الترويسة -->
     <div class="header">
       <div class="logo-wrap">
         <img id="companyLogo" src="زايلكو.jpg" alt="شعار شركة الزيلعي ZAILCO" />
@@ -826,12 +130,10 @@
       <p>المقياس: (1) ضعيف — (2) مقبول — (3) جيد — (4) جيد جداً — (5) ممتاز</p>
     </div>
 
-    <!-- الرسالة الترحيبية -->
     <div class="welcome-box">
       عزيزنا العميل، نسعى في شركة الزيلعي للصناعات الزراعية المتنوعة المحدودة إلى استقبال ملاحظاتكم وتقييمكم للمنتجات والخدمات التي نقدمها لنتمكن من تلبية احتياجاتكم ومتطلباتكم من المنتجات، لذا يرجى وبكل حيادية تقييم كل بند بكل موضوعية وشفافية، شاكرين ومقدرين حسن تعاملكم معنا.
     </div>
 
-    <!-- تبويبات المنتجات العشرة وشريط المنتجات المقيّمة -->
     <div class="tabs-wrapper">
       <div class="tabs-hint">
         <span>🛒 اختر المنتج للمحور الثاني المتغير (المحور الأول والثالث ثابتان ويُقيّمان مرة واحدة):</span>
@@ -839,82 +141,25 @@
       </div>
 
       <div class="tabs" id="productTabs">
-        <button type="button" class="tab-btn active" data-product="whole_frozen">
-          <span class="tab-emoji" aria-hidden="true">❄️</span>
-          <span>الدجاج الكامل المجمد</span>
-          <span class="tab-sub">Whole Frozen Chicken</span>
-          <span class="tab-status-chip" id="chip_whole_frozen">غير مقيّم (0/9)</span>
-        </button>
-        <button type="button" class="tab-btn" data-product="breasts">
-          <span class="tab-emoji" aria-hidden="true">🥩</span>
-          <span>الصدور</span>
-          <span class="tab-sub">Chicken Breasts</span>
-          <span class="tab-status-chip" id="chip_breasts">غير مقيّم (0/9)</span>
-        </button>
-        <button type="button" class="tab-btn" data-product="thighs">
-          <span class="tab-emoji" aria-hidden="true">🍗</span>
-          <span>الفخوذ</span>
-          <span class="tab-sub">Chicken Thighs</span>
-          <span class="tab-status-chip" id="chip_thighs">غير مقيّم (0/9)</span>
-        </button>
-        <button type="button" class="tab-btn" data-product="boneless_whole">
-          <span class="tab-emoji" aria-hidden="true">🍖</span>
-          <span>المسحب الكامل</span>
-          <span class="tab-sub">Whole Boneless Chicken</span>
-          <span class="tab-status-chip" id="chip_boneless_whole">غير مقيّم (0/9)</span>
-        </button>
-        <button type="button" class="tab-btn" data-product="minced">
-          <span class="tab-emoji" aria-hidden="true">🧆</span>
-          <span>مفروم الدجاج (الدقة)</span>
-          <span class="tab-sub">Minced Chicken</span>
-          <span class="tab-status-chip" id="chip_minced">غير مقيّم (0/9)</span>
-        </button>
-        <button type="button" class="tab-btn" data-product="wings">
-          <span class="tab-emoji" aria-hidden="true">🪽</span>
-          <span>الأجنحة</span>
-          <span class="tab-sub">Chicken Wings</span>
-          <span class="tab-status-chip" id="chip_wings">غير مقيّم (0/9)</span>
-        </button>
-        <button type="button" class="tab-btn" data-product="halves">
-          <span class="tab-emoji" aria-hidden="true">🌗</span>
-          <span>أنصاف الدجاج</span>
-          <span class="tab-sub">Chicken Halves</span>
-          <span class="tab-status-chip" id="chip_halves">غير مقيّم (0/9)</span>
-        </button>
-        <button type="button" class="tab-btn" data-product="chilled">
-          <span class="tab-emoji" aria-hidden="true">🧊</span>
-          <span>الدجاج المبرد</span>
-          <span class="tab-sub">Chilled Chicken</span>
-          <span class="tab-status-chip" id="chip_chilled">غير مقيّم (0/9)</span>
-        </button>
-        <button type="button" class="tab-btn" data-product="eggs">
-          <span class="tab-emoji" aria-hidden="true">🥚</span>
-          <span>البيض</span>
-          <span class="tab-sub">Table Eggs</span>
-          <span class="tab-status-chip" id="chip_eggs">غير مقيّم (0/9)</span>
-        </button>
-        <button type="button" class="tab-btn" data-product="live_chicken">
-          <span class="tab-emoji" aria-hidden="true">🐓</span>
-          <span>الدجاج الحي</span>
-          <span class="tab-sub">Live Broilers</span>
-          <span class="tab-status-chip" id="chip_live_chicken">غير مقيّم (0/9)</span>
-        </button>
+        <button type="button" class="tab-btn active" data-product="whole_frozen"><span class="tab-emoji" aria-hidden="true">❄️</span><span>الدجاج الكامل المجمد</span><span class="tab-sub">Whole Frozen Chicken</span><span class="tab-status-chip" id="chip_whole_frozen">غير مقيّم (0/9)</span></button>
+        <button type="button" class="tab-btn" data-product="breasts"><span class="tab-emoji" aria-hidden="true">🥩</span><span>الصدور</span><span class="tab-sub">Chicken Breasts</span><span class="tab-status-chip" id="chip_breasts">غير مقيّم (0/9)</span></button>
+        <button type="button" class="tab-btn" data-product="thighs"><span class="tab-emoji" aria-hidden="true">🍗</span><span>الفخوذ</span><span class="tab-sub">Chicken Thighs</span><span class="tab-status-chip" id="chip_thighs">غير مقيّم (0/9)</span></button>
+        <button type="button" class="tab-btn" data-product="boneless_whole"><span class="tab-emoji" aria-hidden="true">🍖</span><span>المسحب الكامل</span><span class="tab-sub">Whole Boneless Chicken</span><span class="tab-status-chip" id="chip_boneless_whole">غير مقيّم (0/9)</span></button>
+        <button type="button" class="tab-btn" data-product="minced"><span class="tab-emoji" aria-hidden="true">🧆</span><span>مفروم الدجاج (الدقة)</span><span class="tab-sub">Minced Chicken</span><span class="tab-status-chip" id="chip_minced">غير مقيّم (0/9)</span></button>
+        <button type="button" class="tab-btn" data-product="wings"><span class="tab-emoji" aria-hidden="true">🪽</span><span>الأجنحة</span><span class="tab-sub">Chicken Wings</span><span class="tab-status-chip" id="chip_wings">غير مقيّم (0/9)</span></button>
+        <button type="button" class="tab-btn" data-product="halves"><span class="tab-emoji" aria-hidden="true">🌗</span><span>أنصاف الدجاج</span><span class="tab-sub">Chicken Halves</span><span class="tab-status-chip" id="chip_halves">غير مقيّم (0/9)</span></button>
+        <button type="button" class="tab-btn" data-product="chilled"><span class="tab-emoji" aria-hidden="true">🧊</span><span>الدجاج المبرد</span><span class="tab-sub">Chilled Chicken</span><span class="tab-status-chip" id="chip_chilled">غير مقيّم (0/9)</span></button>
+        <button type="button" class="tab-btn" data-product="eggs"><span class="tab-emoji" aria-hidden="true">🥚</span><span>البيض</span><span class="tab-sub">Table Eggs</span><span class="tab-status-chip" id="chip_eggs">غير مقيّم (0/9)</span></button>
+        <button type="button" class="tab-btn" data-product="live_chicken"><span class="tab-emoji" aria-hidden="true">🐓</span><span>الدجاج الحي</span><span class="tab-sub">Live Broilers</span><span class="tab-status-chip" id="chip_live_chicken">غير مقيّم (0/9)</span></button>
       </div>
 
-      <!-- شريط المنتجات المقيّمة وتضمينها أو استبعادها من الإرسال الموحد -->
       <div class="report-scope-box" id="reportScopeBox">
         <div class="report-scope-top">
           <span id="reportScopeSummaryText">📨 المنتجات المشمولة في رسالة الواتساب الموحدة (0 منتجات مقيّمة):</span>
           <div class="scope-actions">
-            <button type="button" class="scope-mini-btn" onclick="selectEvaluatedProductsForReport()">
-              ✨ المنتجات المقيّمة فقط
-            </button>
-            <button type="button" class="scope-mini-btn" onclick="selectAllProductsForReport()">
-              ☑️ تحديد الكل (10)
-            </button>
-            <button type="button" class="scope-mini-btn" onclick="clearAllEvaluatedProducts()">
-              🗑️ مسح تقييمات جميع المنتجات
-            </button>
+            <button type="button" class="scope-mini-btn" onclick="selectEvaluatedProductsForReport()">✨ المنتجات المقيّمة فقط</button>
+            <button type="button" class="scope-mini-btn" onclick="selectAllProductsForReport()">☑️ تحديد الكل (10)</button>
+            <button type="button" class="scope-mini-btn" onclick="clearAllEvaluatedProducts()">🗑️ مسح تقييمات جميع المنتجات</button>
           </div>
         </div>
         <div class="scope-chips" id="reportScopeChips"></div>
@@ -922,1508 +167,339 @@
       </div>
     </div>
 
-    <!-- محتوى الاستبيان -->
     <div class="content">
-      <!-- بيانات العميل -->
       <div class="meta-grid">
-        <div class="field">
-          <label for="customer_name">👤 اسم العميل / المنشأة *</label>
-          <input type="text" id="customer_name" placeholder="أدخل اسم العميل أو المنشأة" required />
-        </div>
-        <div class="field">
-          <label for="activity">🏪 النشاط التجاري</label>
-          <input type="text" id="activity" placeholder="مثال: سوبرماركت / مطعم / موزع" />
-        </div>
-        <div class="field">
-          <label for="wa_from">📱 رقم الجوال / الواتساب</label>
-          <input type="tel" id="wa_from" placeholder="مثال: 967770000000" />
-        </div>
-        <div class="field">
-          <label for="city">🏙️ المدينة</label>
-          <input type="text" id="city" placeholder="مثال: صنعاء / عدن / تعز / الحديدة / إب" />
-        </div>
-        <div class="field">
-          <label for="survey_date">📅 تاريخ التقييم</label>
-          <input type="date" id="survey_date" />
-        </div>
+        <div class="field"><label for="customer_name">👤 اسم العميل / المنشأة *</label><input type="text" id="customer_name" placeholder="أدخل اسم العميل أو المنشأة" required /></div>
+        <div class="field"><label for="activity">🏪 النشاط التجاري</label><input type="text" id="activity" placeholder="مثال: سوبرماركت / مطعم / موزع" /></div>
+        <div class="field"><label for="wa_from">📱 رقم الجوال / الواتساب</label><input type="tel" id="wa_from" placeholder="مثال: 967770000000" /></div>
+        <div class="field"><label for="city">🏙️ المدينة</label><input type="text" id="city" placeholder="مثال: صنعاء / عدن / تعز / الحديدة / إب" /></div>
+        <div class="field"><label for="survey_date">📅 تاريخ التقييم</label><input type="date" id="survey_date" /></div>
       </div>
 
-      <!-- شريط التقدم وأزرار التعيين السريع -->
       <div class="progress-card">
         <div class="progress-meta">
-          <div class="progress-label-row">
-            <span id="progressText">⏳ تم تقييم 0 من 20 بنداً (0%)</span>
-            <span id="activeProductTitleBadge">❄️ الدجاج الكامل المجمد</span>
-          </div>
-          <div class="progress-track">
-            <div class="progress-fill" id="progressFill" style="width: 0%;"></div>
-          </div>
+          <div class="progress-label-row"><span id="progressText">⏳ تم تقييم 0 من 20 بنداً (0%)</span><span id="activeProductTitleBadge">❄️ الدجاج الكامل المجمد</span></div>
+          <div class="progress-track"><div class="progress-fill" id="progressFill" style="width: 0%;"></div></div>
         </div>
         <div class="progress-actions">
-          <button type="button" class="quick-default-btn" onclick="fillUnratedWithDefault(3)">
-            ⭐ تعيين التقييم الافتراضي (3) للبنود غير المقيّمة
-          </button>
-          <button type="button" class="quick-default-btn" onclick="clearCurrentProductSelection()">
-            ↺ مسح تحديد بنود المحور الثاني للمنتج الحالي
-          </button>
+          <button type="button" class="quick-default-btn" onclick="fillUnratedWithDefault(3)">⭐ تعيين التقييم الافتراضي (3) للبنود غير المقيّمة</button>
+          <button type="button" class="quick-default-btn" onclick="clearCurrentProductSelection()">↺ مسح تحديد بنود المحور الثاني للمنتج الحالي</button>
         </div>
       </div>
 
-      <!-- المحاور العشرين بنداً -->
       <div id="axesContainer"></div>
 
-      <!-- ملاحظات ومقترحات التطوير -->
       <div class="field" style="margin-top: 14px;">
         <label for="notes">💬 ملاحظات ومقترحات التطوير</label>
         <textarea id="notes" rows="3" placeholder="اكتب أي ملاحظات أو مقترحات لتطوير المنتجات والخدمات هنا..."></textarea>
       </div>
 
-      <!-- لوحة الإحصاءات -->
       <div class="stats-bar">
-        <div>
-          <div class="stat-val" id="avgVal">0.00</div>
-          <div class="stat-lbl">📊 المتوسط العام (من 5)</div>
-        </div>
-        <div>
-          <div class="stat-val" id="pctVal">0.0%</div>
-          <div class="stat-lbl">📈 نسبة الرضا</div>
-        </div>
-        <div>
-          <div class="stat-val" id="levelVal">بانتظار التقييم</div>
-          <div class="stat-lbl">🏅 التقدير العام</div>
-        </div>
+        <div><div class="stat-val" id="avgVal">0.00</div><div class="stat-lbl">📊 المتوسط العام (من 5)</div></div>
+        <div><div class="stat-val" id="pctVal">0.0%</div><div class="stat-lbl">📈 نسبة الرضا</div></div>
+        <div><div class="stat-val" id="levelVal">بانتظار التقييم</div><div class="stat-lbl">🏅 التقدير العام</div></div>
       </div>
 
-      <!-- بطاقة باركود الوصول السريع -->
       <div class="qr-section" id="qrSection">
         <h2>📱 باركود الوصول السريع (QR Code) للاستبيان</h2>
         <p>امسح الباركود بكاميرا الجوال لفتح استبيان المنتج المختار مباشرة ومشاركته مع العملاء</p>
-        <div class="qr-active-badge" id="qrActiveProductBadge">
-          <span id="qrProductEmoji">❄️</span>
-          <span id="qrProductName">الدجاج الكامل المجمد (Whole Frozen Chicken)</span>
-        </div>
-        <div>
-          <div class="qr-box-card">
-            <div id="qrcodeRenderArea" aria-label="رمز QR Code الخاص بالاستبيان"></div>
-            <div class="qr-card-caption" id="qrCaptionText">ZAILCO — الدجاج الكامل المجمد</div>
-          </div>
-        </div>
+        <div class="qr-active-badge" id="qrActiveProductBadge"><span id="qrProductEmoji">❄️</span><span id="qrProductName">الدجاج الكامل المجمد (Whole Frozen Chicken)</span></div>
+        <div><div class="qr-box-card"><div id="qrcodeRenderArea" aria-label="رمز QR Code الخاص بالاستبيان"></div><div class="qr-card-caption" id="qrCaptionText">ZAILCO — الدجاج الكامل المجمد</div></div></div>
       </div>
 
-      <!-- أزرار الإرسال وإعادة الضبط في نهاية الصفحة -->
       <div class="actions">
-        <button type="button" id="submitBtn" class="btn btn-wa" onclick="submitSurvey()">
-          <span>📲</span>
-          <span id="submitBtnText">حفظ في النظام وإرسال إلى واتساب</span>
-        </button>
-        <button type="button" class="btn btn-reset" onclick="resetEntireForm()">
-          🔄 إعادة ضبط النموذج
-        </button>
+        <button type="button" id="submitBtn" class="btn btn-wa" onclick="submitSurvey()"><span>📲</span><span id="submitBtnText">حفظ في النظام وإرسال إلى واتساب</span></button>
+        <button type="button" class="btn btn-reset" onclick="resetEntireForm()">🔄 إعادة ضبط النموذج</button>
       </div>
-
       <div id="statusBox" class="status-msg" role="status" aria-live="polite"></div>
     </div>
 
-    <!-- التذييل الرسمي -->
-    <div class="footer-box">
-      شكراً لكم،
-      <span class="sub-dept">إدارة الجودة في شركة الزيلعي</span>
-    </div>
+    <div class="footer-box">شكراً لكم،<span class="sub-dept">إدارة الجودة في شركة الزيلعي</span></div>
   </div>
 
   <script>
-    // إعدادات واتساب و Google Sheets
+    // ═══════════════════════════════════════════════════════════════
+    // ⚙️ الإعدادات (تم دمج رقمك ورابطك بنجاح)
+    // ═══════════════════════════════════════════════════════════════
     const RECEIVER_WHATSAPP = "967734080722";
-    const GOOGLE_SHEETS_WEBAPP_URL = "https://script.google.com/macros/s/AKfycby1Rf_Pl2g2z-5maFtp01LLG90VV6hjMkC5HheXgK18RZaPrBJN8fAksoYql-DPJqXD/exec";
+    const GOOGLE_SHEETS_WEBAPP_URL = "https://script.google.com/macros/s/AKfycbwRgx32OEpMMu5ojv--u_fks-SOCgWDEBvb0irZ48nQrTw5vNEsqiAO98Bhs1xF7P01/exec";
 
     const PRODUCT_LABELS = {
-      whole_frozen: "الدجاج الكامل المجمد (Whole Frozen Chicken)",
-      breasts: "الصدور (Chicken Breasts)",
-      thighs: "الفخوذ (Chicken Thighs)",
-      boneless_whole: "المسحب الكامل (Whole Boneless Chicken)",
-      minced: "مفروم الدجاج (الدقة) (Minced Chicken)",
-      wings: "الأجنحة (Chicken Wings)",
-      halves: "أنصاف الدجاج (Chicken Halves)",
-      chilled: "الدجاج المبرد (Chilled Chicken)",
-      eggs: "البيض (Table Eggs)",
-      live_chicken: "الدجاج الحي (Live Broilers)"
+      whole_frozen: "الدجاج الكامل المجمد (Whole Frozen Chicken)", breasts: "الصدور (Chicken Breasts)", thighs: "الفخوذ (Chicken Thighs)", boneless_whole: "المسحب الكامل (Whole Boneless Chicken)", minced: "مفروم الدجاج (الدقة) (Minced Chicken)", wings: "الأجنحة (Chicken Wings)", halves: "أنصاف الدجاج (Chicken Halves)", chilled: "الدجاج المبرد (Chilled Chicken)", eggs: "البيض (Table Eggs)", live_chicken: "الدجاج الحي (Live Broilers)"
     };
-
-    const PRODUCT_EMOJIS = {
-      whole_frozen: "❄️",
-      breasts: "🥩",
-      thighs: "🍗",
-      boneless_whole: "🍖",
-      minced: "🧆",
-      wings: "🪽",
-      halves: "🌗",
-      chilled: "🧊",
-      eggs: "🥚",
-      live_chicken: "🐓"
-    };
-
-    const SCORE_DESCRIPTIONS = {
-      1: "1 — ضعيف 😕",
-      2: "2 — مقبول 🙂",
-      3: "3 — جيد 👍",
-      4: "4 — جيد جداً 😊",
-      5: "5 — ممتاز 🌟"
-    };
-
+    const PRODUCT_EMOJIS = { whole_frozen: "❄️", breasts: "🥩", thighs: "🍗", boneless_whole: "🍖", minced: "🧆", wings: "🪽", halves: "🌗", chilled: "🧊", eggs: "🥚", live_chicken: "🐓" };
+    const SCORE_DESCRIPTIONS = { 1: "1 — ضعيف 😕", 2: "2 — مقبول 🙂", 3: "3 — جيد 👍", 4: "4 — جيد جداً 😊", 5: "5 — ممتاز 🌟" };
     const PENDING_SCORE_TEXT = "لم يتم التقييم بعد ⏳";
 
-    // مفاتيح التخزين المحلي
-    const STORAGE_SCORES_KEY = "zailco_survey_scores_by_product_v3";
-    const STORAGE_SELECTED_KEY = "zailco_survey_selected_products_v3";
-    const PER_PRODUCT_STORAGE_PREFIX = "zailco_product_axis_scores_v1_";
-    const EVALUATED_REGISTRY_KEY = "zailco_evaluated_products_v3";
-    const SHARED_AXES_STORAGE_KEY = "zailco_shared_axes_scores_v1";
+    const STORAGE_SCORES_KEY = "zailco_survey_scores_by_product_v3"; const STORAGE_SELECTED_KEY = "zailco_survey_selected_products_v3";
+    const PER_PRODUCT_STORAGE_PREFIX = "zailco_product_axis_scores_v1_"; const EVALUATED_REGISTRY_KEY = "zailco_evaluated_products_v3"; const SHARED_AXES_STORAGE_KEY = "zailco_shared_axes_scores_v1";
 
-    // المحور الأول: الطاقم البيعي (5 بنود - ثابت ويُقيّم مرة واحدة)
-    const SALES_AXIS = {
-      title: "المحور الأول: الطاقم البيعي (ثابت — يُقيّم مرة واحدة)",
-      emoji: "🤝",
-      isShared: true,
-      items: [
-        { key: "sales_appearance", label: "المظهر العام والانضباط", emoji: "👔" },
-        { key: "sales_dealing", label: "حسن التعامل واللباقة", emoji: "😊" },
-        { key: "sales_response", label: "سرعة الاستجابة للطلبات", emoji: "⚡" },
-        { key: "sales_knowledge", label: "الإلمام بمواصفات المنتجات", emoji: "📋" },
-        { key: "sales_negotiation", label: "المرونة والتفاوض البيعي", emoji: "💼" }
-      ]
-    };
-
-    // المحور الثالث: الطاقم الوظيفي والخدمات (6 بنود - ثابت ويُقيّم مرة واحدة)
-    const STAFF_AXIS = {
-      title: "المحور الثالث: الطاقم الوظيفي والخدمات (ثابت — يُقيّم مرة واحدة)",
-      emoji: "🏢",
-      isShared: true,
-      items: [
-        { key: "staff_dealing", label: "تعامل فريق العمل والإدارة", emoji: "👥" },
-        { key: "staff_contact", label: "سهولة التواصل والمتابعة", emoji: "📞" },
-        { key: "staff_after_sales", label: "خدمات ما بعد البيع", emoji: "🛠️" },
-        { key: "staff_commitment", label: "الالتزام بالمواعيد", emoji: "⏰" },
-        { key: "staff_delivery", label: "كفاءة النقل والتوصيل", emoji: "🚚" },
-        { key: "staff_complaints", label: "سرعة معالجة الشكاوى والملاحظات", emoji: "🛡️" }
-      ]
-    };
-
-    // المحور الثاني: بنود المنتج المخصصة لكل منتج من المنتجات العشرة (9 بنود لكل منتج - متغير حسب المنتج)
+    const SALES_AXIS = { title: "المحور الأول: الطاقم البيعي (ثابت — يُقيّم مرة واحدة)", emoji: "🤝", isShared: true, items: [ { key: "sales_appearance", label: "المظهر العام والانضباط", emoji: "👔" }, { key: "sales_dealing", label: "حسن التعامل واللباقة", emoji: "😊" }, { key: "sales_response", label: "سرعة الاستجابة للطلبات", emoji: "⚡" }, { key: "sales_knowledge", label: "الإلمام بمواصفات المنتجات", emoji: "📋" }, { key: "sales_negotiation", label: "المرونة والتفاوض البيعي", emoji: "💼" } ] };
+    const STAFF_AXIS = { title: "المحور الثالث: الطاقم الوظيفي والخدمات (ثابت — يُقيّم مرة واحدة)", emoji: "🏢", isShared: true, items: [ { key: "staff_dealing", label: "تعامل فريق العمل والإدارة", emoji: "👥" }, { key: "staff_contact", label: "سهولة التواصل والمتابعة", emoji: "📞" }, { key: "staff_after_sales", label: "خدمات ما بعد البيع", emoji: "🛠️" }, { key: "staff_commitment", label: "الالتزام بالمواعيد", emoji: "⏰" }, { key: "staff_delivery", label: "كفاءة النقل والتوصيل", emoji: "🚚" }, { key: "staff_complaints", label: "سرعة معالجة الشكاوى والملاحظات", emoji: "🛡️" } ] };
+    
     const PRODUCT_AXES = {
-      whole_frozen: {
-        title: "المحور الثاني: منتج الدجاج الكامل المجمد (متغير حسب المنتج)",
-        emoji: "❄️",
-        isShared: false,
-        items: [
-          { key: "product_price", label: "ملاءمة السعر مقارنة بجودة المنتج", emoji: "💰" },
-          { key: "product_shape", label: "الشكل والمظهر العام للمنتج", emoji: "✨" },
-          { key: "product_quality", label: "جودة المنتج والسلامة الغذائية", emoji: "🏅" },
-          { key: "product_demand", label: "الإقبال وحركة الطلب على المنتج", emoji: "📈" },
-          { key: "product_weight", label: "دقة الاوزان ومطابقتها للملصق", emoji: "⚖️" },
-          { key: "product_cleanliness", label: "نظافة المنتج وسلامة التغليف والختم", emoji: "🧼" },
-          { key: "product_consistency", label: "جودة المنتج وتجانس وثبات الأحجام", emoji: "🎯" },
-          { key: "product_shelf", label: "نظافة المنتج وسلامة التجميد (-18°C) وحالة العرض", emoji: "🧊" },
-          { key: "product_availability", label: "توفر المنتج بالكميات والمقاسات بانتظام", emoji: "🔄" }
-        ]
-      },
-      breasts: {
-        title: "المحور الثاني: منتج الصدور (متغير حسب المنتج)",
-        emoji: "🥩",
-        isShared: false,
-        items: [
-          { key: "product_price", label: "ملاءمة السعر مقارنة بجودة المنتج", emoji: "💰" },
-          { key: "product_shape", label: "الشكل العام وتناسق تقطيع المنتج", emoji: "✨" },
-          { key: "product_quality", label: "جودة المنتج وطراوة اللحوم وخلوها من العيوب", emoji: "🏅" },
-          { key: "product_demand", label: "الإقبال وحركة الطلب على المنتج", emoji: "📈" },
-          { key: "product_weight", label: "دقة الاوزان ومطابقة وزن العبوة للبطاقة", emoji: "⚖️" },
-          { key: "product_cleanliness", label: "نظافة المنتج وإحكام التغليف ومنع التسرّب", emoji: "🧼" },
-          { key: "product_consistency", label: "جودة المنتج وتجانس أحجام وسمك القطع", emoji: "🎯" },
-          { key: "product_shelf", label: "نظافة المنتج وسلامة التجميد وحفظ القوام", emoji: "🧊" },
-          { key: "product_availability", label: "توفر المنتج بالكميات المطلوبة باستمرار", emoji: "🔄" }
-        ]
-      },
-      thighs: {
-        title: "المحور الثاني: منتج الفخوذ (متغير حسب المنتج)",
-        emoji: "🍗",
-        isShared: false,
-        items: [
-          { key: "product_price", label: "ملاءمة السعر مقارنة بجودة المنتج", emoji: "💰" },
-          { key: "product_shape", label: "المظهر العام وتناسق تقطيع المنتج", emoji: "✨" },
-          { key: "product_quality", label: "جودة المنتج وسلامة اللحوم وخلوها من الكدمات", emoji: "🏅" },
-          { key: "product_demand", label: "الإقبال وحركة الطلب على المنتج", emoji: "📈" },
-          { key: "product_weight", label: "دقة الاوزان ومطابقتها للملصق والطلب", emoji: "⚖️" },
-          { key: "product_cleanliness", label: "نظافة المنتج وجودة التغليف ومتانة العبوة", emoji: "🧼" },
-          { key: "product_consistency", label: "جودة المنتج وتجانس أحجامه داخل الدفعة", emoji: "🎯" },
-          { key: "product_shelf", label: "نظافة المنتج وسلامة التجميد طوال الصلاحية", emoji: "🧊" },
-          { key: "product_availability", label: "توفر المنتج بانتظام دون انقطاع", emoji: "🔄" }
-        ]
-      },
-      boneless_whole: {
-        title: "المحور الثاني: منتج المسحب الكامل (متغير حسب المنتج)",
-        emoji: "🍖",
-        isShared: false,
-        items: [
-          { key: "product_price", label: "ملاءمة السعر مقارنة بجودة المنتج", emoji: "💰" },
-          { key: "product_shape", label: "الشكل العام وتناسق المنتج", emoji: "✨" },
-          { key: "product_quality", label: "جودة المنتج وخلوه من العظام والشظايا والزوائد", emoji: "🏅" },
-          { key: "product_demand", label: "الإقبال وحركة الطلب على المنتج", emoji: "📈" },
-          { key: "product_weight", label: "دقة الاوزان ومطابقتها للبطاقة التعريفية", emoji: "⚖️" },
-          { key: "product_cleanliness", label: "نظافة المنتج وجودة التغليف والتفريغ المحكم", emoji: "🧼" },
-          { key: "product_consistency", label: "جودة المنتج وتجانس أوزانه في الدفعة", emoji: "🎯" },
-          { key: "product_shelf", label: "نظافة المنتج وسلامة التجميد وحفظ القوام واللون", emoji: "🧊" },
-          { key: "product_availability", label: "توفر المنتج بانتظام حسب الطلب", emoji: "🔄" }
-        ]
-      },
-      minced: {
-        title: "المحور الثاني: منتج مفروم الدجاج (الدقة) (متغير حسب المنتج)",
-        emoji: "🧆",
-        isShared: false,
-        items: [
-          { key: "product_price", label: "ملاءمة السعر مقارنة بجودة المنتج", emoji: "💰" },
-          { key: "product_shape", label: "درجة الفرم ومظهر المنتج المتجانس", emoji: "✨" },
-          { key: "product_quality", label: "جودة المنتج ونقاء اللحوم وخلوها من الشوائب", emoji: "🏅" },
-          { key: "product_demand", label: "الإقبال وحركة الطلب على المنتج", emoji: "📈" },
-          { key: "product_weight", label: "دقة الاوزان ومطابقتها للملصق المعتمد", emoji: "⚖️" },
-          { key: "product_cleanliness", label: "نظافة المنتج وجودة التغليف ومنع التسرّب", emoji: "🧼" },
-          { key: "product_consistency", label: "جودة المنتج وتجانس القوام في كل دفعة", emoji: "🎯" },
-          { key: "product_shelf", label: "نظافة المنتج وسلامة التجميد وحفظ الطزاجة", emoji: "🧊" },
-          { key: "product_availability", label: "توفر المنتج بانتظام حسب الطلب", emoji: "🔄" }
-        ]
-      },
-      wings: {
-        title: "المحور الثاني: منتج الأجنحة (متغير حسب المنتج)",
-        emoji: "🪽",
-        isShared: false,
-        items: [
-          { key: "product_price", label: "ملاءمة السعر مقارنة بجودة المنتج", emoji: "💰" },
-          { key: "product_shape", label: "الشكل العام وسلامة مفاصل وتقطيع المنتج", emoji: "✨" },
-          { key: "product_quality", label: "جودة المنتج وسلامته وخلوه من الكدمات", emoji: "🏅" },
-          { key: "product_demand", label: "الإقبال وحركة الطلب على المنتج", emoji: "📈" },
-          { key: "product_weight", label: "دقة الاوزان ومطابقتها للوزن المعلن", emoji: "⚖️" },
-          { key: "product_cleanliness", label: "نظافة المنتج وجودة التغليف ومتانة العبوة", emoji: "🧼" },
-          { key: "product_consistency", label: "جودة المنتج وتجانس أحجامه داخل العبوة والدفعة", emoji: "🎯" },
-          { key: "product_shelf", label: "نظافة المنتج وسلامة التجميد وحفظ الجودة", emoji: "🧊" },
-          { key: "product_availability", label: "توفر المنتج بالكميات المطلوبة باستمرار", emoji: "🔄" }
-        ]
-      },
-      halves: {
-        title: "المحور الثاني: منتج أنصاف الدجاج (متغير حسب المنتج)",
-        emoji: "🌗",
-        isShared: false,
-        items: [
-          { key: "product_price", label: "ملاءمة السعر مقارنة بجودة المنتج", emoji: "💰" },
-          { key: "product_shape", label: "تناسق الشطر والمظهر العام للمنتج", emoji: "✨" },
-          { key: "product_quality", label: "جودة المنتج والسلامة الغذائية", emoji: "🏅" },
-          { key: "product_demand", label: "الإقبال وحركة الطلب على المنتج", emoji: "📈" },
-          { key: "product_weight", label: "دقة الاوزان ومطابقتها للبطاقة والطلب", emoji: "⚖️" },
-          { key: "product_cleanliness", label: "نظافة المنتج وجودة التغليف وحمايته أثناء النقل", emoji: "🧼" },
-          { key: "product_consistency", label: "جودة المنتج وتجانس أوزانه في الدفعة", emoji: "🎯" },
-          { key: "product_shelf", label: "نظافة المنتج وسلامة التجميد طوال فترة التخزين", emoji: "🧊" },
-          { key: "product_availability", label: "توفر المنتج بانتظام حسب الطلب", emoji: "🔄" }
-        ]
-      },
-      chilled: {
-        title: "المحور الثاني: منتج الدجاج المبرد (متغير حسب المنتج)",
-        emoji: "🧊",
-        isShared: false,
-        items: [
-          { key: "product_price", label: "ملاءمة السعر مقارنة بجودة المنتج وطزاجته", emoji: "💰" },
-          { key: "product_shape", label: "الشكل والمظهر العام للمنتج", emoji: "✨" },
-          { key: "product_quality", label: "جودة المنتج وطزاجته والسلامة الغذائية", emoji: "🏅" },
-          { key: "product_demand", label: "الإقبال وحركة الطلب اليومية على المنتج", emoji: "📈" },
-          { key: "product_weight", label: "دقة الاوزان ومطابقتها للطلب", emoji: "⚖️" },
-          { key: "product_cleanliness", label: "نظافة المنتج وجودة التغليف وحفظ السوائل دون تسريب", emoji: "🧼" },
-          { key: "product_consistency", label: "جودة المنتج وتجانس الأوزان والتجهيز", emoji: "🎯" },
-          { key: "product_shelf", label: "نظافة المنتج وحفظ التبريد والعمر التخزيني", emoji: "🧊" },
-          { key: "product_availability", label: "توفر المنتج يومياً وفي المواعيد", emoji: "🔄" }
-        ]
-      },
-      eggs: {
-        title: "المحور الثاني: منتج البيض (متغير حسب المنتج)",
-        emoji: "🥚",
-        isShared: false,
-        items: [
-          { key: "product_price", label: "ملاءمة السعر مقارنة بجودة المنتج", emoji: "💰" },
-          { key: "product_shape", label: "شكل المنتج ولون القشرة الطبيعي", emoji: "✨" },
-          { key: "product_quality", label: "جودة المنتج وطزاجة الصفار والبياض", emoji: "🏅" },
-          { key: "product_demand", label: "الإقبال وحركة الطلب على المنتج في السوق", emoji: "📈" },
-          { key: "product_weight", label: "دقة الاوزان وملاءمة الحجم للطبق / الكرتون", emoji: "⚖️" },
-          { key: "product_cleanliness", label: "نظافة المنتج ومتانة الأطباق والكراتين", emoji: "🧼" },
-          { key: "product_consistency", label: "جودة المنتج وتجانس أحجامه داخل الطبق والدفعة", emoji: "🎯" },
-          { key: "product_shelf", label: "نظافة المنتج وسلامة القشرة من الكسر أو التشقق", emoji: "🧊" },
-          { key: "product_availability", label: "توفر المنتج بانتظام في الأطباق والكراتين", emoji: "🔄" }
-        ]
-      },
-      live_chicken: {
-        title: "المحور الثاني: منتج الدجاج الحي (متغير حسب المنتج)",
-        emoji: "🐓",
-        isShared: false,
-        items: [
-          { key: "product_price", label: "ملاءمة السعر مقارنة بجودة المنتج وسوقه", emoji: "💰" },
-          { key: "product_shape", label: "حيوية ومظهر المنتج الصحي السليم", emoji: "✨" },
-          { key: "product_quality", label: "جودة المنتج وصحته ونشاطه والسلامة البيطرية", emoji: "🏅" },
-          { key: "product_demand", label: "الإقبال وسرعة تصريف المنتج لدى العميل", emoji: "📈" },
-          { key: "product_weight", label: "دقة الاوزان ومتوسط وزن الطائر والدفعة", emoji: "⚖️" },
-          { key: "product_cleanliness", label: "نظافة المنتج وسلامة الأقفاص وتنظيم النقل", emoji: "🧼" },
-          { key: "product_consistency", label: "جودة المنتج وتجانس الأوزان في الدفعة", emoji: "🎯" },
-          { key: "product_shelf", label: "نظافة المنتج وانخفاض النفوق ومقاومة الإجهاد", emoji: "🧊" },
-          { key: "product_availability", label: "توفر المنتج بالدفعات والأوزان المطلوبة باستمرار", emoji: "🔄" }
-        ]
-      }
+      whole_frozen: { title: "المحور الثاني: منتج الدجاج الكامل المجمد (متغير حسب المنتج)", emoji: "❄️", isShared: false, items: [ { key: "product_price", label: "ملاءمة السعر مقارنة بجودة المنتج", emoji: "💰" }, { key: "product_shape", label: "الشكل والمظهر العام للمنتج", emoji: "✨" }, { key: "product_quality", label: "جودة المنتج والسلامة الغذائية", emoji: "🏅" }, { key: "product_demand", label: "الإقبال وحركة الطلب على المنتج", emoji: "📈" }, { key: "product_weight", label: "دقة الاوزان ومطابقتها للملصق", emoji: "⚖️" }, { key: "product_cleanliness", label: "نظافة المنتج وسلامة التغليف والختم", emoji: "🧼" }, { key: "product_consistency", label: "جودة المنتج وتجانس وثبات الأحجام", emoji: "🎯" }, { key: "product_shelf", label: "نظافة المنتج وسلامة التجميد (-18°C) وحالة العرض", emoji: "🧊" }, { key: "product_availability", label: "توفر المنتج بالكميات والمقاسات بانتظام", emoji: "🔄" } ] },
+      breasts: { title: "المحور الثاني: منتج الصدور (متغير حسب المنتج)", emoji: "🥩", isShared: false, items: [ { key: "product_price", label: "ملاءمة السعر مقارنة بجودة المنتج", emoji: "💰" }, { key: "product_shape", label: "الشكل العام وتناسق تقطيع المنتج", emoji: "✨" }, { key: "product_quality", label: "جودة المنتج وطراوة اللحوم وخلوها من العيوب", emoji: "🏅" }, { key: "product_demand", label: "الإقبال وحركة الطلب على المنتج", emoji: "📈" }, { key: "product_weight", label: "دقة الاوزان ومطابقة وزن العبوة للبطاقة", emoji: "⚖️" }, { key: "product_cleanliness", label: "نظافة المنتج وإحكام التغليف ومنع التسرّب", emoji: "🧼" }, { key: "product_consistency", label: "جودة المنتج وتجانس أحجام وسمك القطع", emoji: "🎯" }, { key: "product_shelf", label: "نظافة المنتج وسلامة التجميد وحفظ القوام", emoji: "🧊" }, { key: "product_availability", label: "توفر المنتج بالكميات المطلوبة باستمرار", emoji: "🔄" } ] },
+      thighs: { title: "المحور الثاني: منتج الفخوذ (متغير حسب المنتج)", emoji: "🍗", isShared: false, items: [ { key: "product_price", label: "ملاءمة السعر مقارنة بجودة المنتج", emoji: "💰" }, { key: "product_shape", label: "المظهر العام وتناسق تقطيع المنتج", emoji: "✨" }, { key: "product_quality", label: "جودة المنتج وسلامة اللحوم وخلوها من الكدمات", emoji: "🏅" }, { key: "product_demand", label: "الإقبال وحركة الطلب على المنتج", emoji: "📈" }, { key: "product_weight", label: "دقة الاوزان ومطابقتها للملصق والطلب", emoji: "⚖️" }, { key: "product_cleanliness", label: "نظافة المنتج وجودة التغليف ومتانة العبوة", emoji: "🧼" }, { key: "product_consistency", label: "جودة المنتج وتجانس أحجامه داخل الدفعة", emoji: "🎯" }, { key: "product_shelf", label: "نظافة المنتج وسلامة التجميد طوال الصلاحية", emoji: "🧊" }, { key: "product_availability", label: "توفر المنتج بانتظام دون انقطاع", emoji: "🔄" } ] },
+      boneless_whole: { title: "المحور الثاني: منتج المسحب الكامل (متغير حسب المنتج)", emoji: "🍖", isShared: false, items: [ { key: "product_price", label: "ملاءمة السعر مقارنة بجودة المنتج", emoji: "💰" }, { key: "product_shape", label: "الشكل العام وتناسق المنتج", emoji: "✨" }, { key: "product_quality", label: "جودة المنتج وخلوه من العظام والشظايا والزوائد", emoji: "🏅" }, { key: "product_demand", label: "الإقبال وحركة الطلب على المنتج", emoji: "📈" }, { key: "product_weight", label: "دقة الاوزان ومطابقتها للبطاقة التعريفية", emoji: "⚖️" }, { key: "product_cleanliness", label: "نظافة المنتج وجودة التغليف والتفريغ المحكم", emoji: "🧼" }, { key: "product_consistency", label: "جودة المنتج وتجانس أوزانه في الدفعة", emoji: "🎯" }, { key: "product_shelf", label: "نظافة المنتج وسلامة التجميد وحفظ القوام واللون", emoji: "🧊" }, { key: "product_availability", label: "توفر المنتج بانتظام حسب الطلب", emoji: "🔄" } ] },
+      minced: { title: "المحور الثاني: منتج مفروم الدجاج (الدقة) (متغير حسب المنتج)", emoji: "🧆", isShared: false, items: [ { key: "product_price", label: "ملاءمة السعر مقارنة بجودة المنتج", emoji: "💰" }, { key: "product_shape", label: "درجة الفرم ومظهر المنتج المتجانس", emoji: "✨" }, { key: "product_quality", label: "جودة المنتج ونقاء اللحوم وخلوها من الشوائب", emoji: "🏅" }, { key: "product_demand", label: "الإقبال وحركة الطلب على المنتج", emoji: "📈" }, { key: "product_weight", label: "دقة الاوزان ومطابقتها للملصق المعتمد", emoji: "⚖️" }, { key: "product_cleanliness", label: "نظافة المنتج وجودة التغليف ومنع التسرّب", emoji: "🧼" }, { key: "product_consistency", label: "جودة المنتج وتجانس القوام في كل دفعة", emoji: "🎯" }, { key: "product_shelf", label: "نظافة المنتج وسلامة التجميد وحفظ الطزاجة", emoji: "🧊" }, { key: "product_availability", label: "توفر المنتج بانتظام حسب الطلب", emoji: "🔄" } ] },
+      wings: { title: "المحور الثاني: منتج الأجنحة (متغير حسب المنتج)", emoji: "🪽", isShared: false, items: [ { key: "product_price", label: "ملاءمة السعر مقارنة بجودة المنتج", emoji: "💰" }, { key: "product_shape", label: "الشكل العام وسلامة مفاصل وتقطيع المنتج", emoji: "✨" }, { key: "product_quality", label: "جودة المنتج وسلامته وخلوه من الكدمات", emoji: "🏅" }, { key: "product_demand", label: "الإقبال وحركة الطلب على المنتج", emoji: "📈" }, { key: "product_weight", label: "دقة الاوزان ومطابقتها للوزن المعلن", emoji: "⚖️" }, { key: "product_cleanliness", label: "نظافة المنتج وجودة التغليف ومتانة العبوة", emoji: "🧼" }, { key: "product_consistency", label: "جودة المنتج وتجانس أحجامه داخل العبوة والدفعة", emoji: "🎯" }, { key: "product_shelf", label: "نظافة المنتج وسلامة التجميد وحفظ الجودة", emoji: "🧊" }, { key: "product_availability", label: "توفر المنتج بالكميات المطلوبة باستمرار", emoji: "🔄" } ] },
+      halves: { title: "المحور الثاني: منتج أنصاف الدجاج (متغير حسب المنتج)", emoji: "🌗", isShared: false, items: [ { key: "product_price", label: "ملاءمة السعر مقارنة بجودة المنتج", emoji: "💰" }, { key: "product_shape", label: "تناسق الشطر والمظهر العام للمنتج", emoji: "✨" }, { key: "product_quality", label: "جودة المنتج والسلامة الغذائية", emoji: "🏅" }, { key: "product_demand", label: "الإقبال وحركة الطلب على المنتج", emoji: "📈" }, { key: "product_weight", label: "دقة الاوزان ومطابقتها للبطاقة والطلب", emoji: "⚖️" }, { key: "product_cleanliness", label: "نظافة المنتج وجودة التغليف وحمايته أثناء النقل", emoji: "🧼" }, { key: "product_consistency", label: "جودة المنتج وتجانس أوزانه في الدفعة", emoji: "🎯" }, { key: "product_shelf", label: "نظافة المنتج وسلامة التجميد طوال فترة التخزين", emoji: "🧊" }, { key: "product_availability", label: "توفر المنتج بانتظام حسب الطلب", emoji: "🔄" } ] },
+      chilled: { title: "المحور الثاني: منتج الدجاج المبرد (متغير حسب المنتج)", emoji: "🧊", isShared: false, items: [ { key: "product_price", label: "ملاءمة السعر مقارنة بجودة المنتج وطزاجته", emoji: "💰" }, { key: "product_shape", label: "الشكل والمظهر العام للمنتج", emoji: "✨" }, { key: "product_quality", label: "جودة المنتج وطزاجته والسلامة الغذائية", emoji: "🏅" }, { key: "product_demand", label: "الإقبال وحركة الطلب اليومية على المنتج", emoji: "📈" }, { key: "product_weight", label: "دقة الاوزان ومطابقتها للطلب", emoji: "⚖️" }, { key: "product_cleanliness", label: "نظافة المنتج وجودة التغليف وحفظ السوائل دون تسريب", emoji: "🧼" }, { key: "product_consistency", label: "جودة المنتج وتجانس الأوزان والتجهيز", emoji: "🎯" }, { key: "product_shelf", label: "نظافة المنتج وحفظ التبريد والعمر التخزيني", emoji: "🧊" }, { key: "product_availability", label: "توفر المنتج يومياً وفي المواعيد", emoji: "🔄" } ] },
+      eggs: { title: "المحور الثاني: منتج البيض (متغير حسب المنتج)", emoji: "🥚", isShared: false, items: [ { key: "product_price", label: "ملاءمة السعر مقارنة بجودة المنتج", emoji: "💰" }, { key: "product_shape", label: "شكل المنتج ولون القشرة الطبيعي", emoji: "✨" }, { key: "product_quality", label: "جودة المنتج وطزاجة الصفار والبياض", emoji: "🏅" }, { key: "product_demand", label: "الإقبال وحركة الطلب على المنتج في السوق", emoji: "📈" }, { key: "product_weight", label: "دقة الاوزان وملاءمة الحجم للطبق / الكرتون", emoji: "⚖️" }, { key: "product_cleanliness", label: "نظافة المنتج ومتانة الأطباق والكراتين", emoji: "🧼" }, { key: "product_consistency", label: "جودة المنتج وتجانس أحجامه داخل الطبق والدفعة", emoji: "🎯" }, { key: "product_shelf", label: "نظافة المنتج وسلامة القشرة من الكسر أو التشقق", emoji: "🧊" }, { key: "product_availability", label: "توفر المنتج بانتظام في الأطباق والكراتين", emoji: "🔄" } ] },
+      live_chicken: { title: "المحور الثاني: منتج الدجاج الحي (متغير حسب المنتج)", emoji: "🐓", isShared: false, items: [ { key: "product_price", label: "ملاءمة السعر مقارنة بجودة المنتج وسوقه", emoji: "💰" }, { key: "product_shape", label: "حيوية ومظهر المنتج الصحي السليم", emoji: "✨" }, { key: "product_quality", label: "جودة المنتج وصحته ونشاطه والسلامة البيطرية", emoji: "🏅" }, { key: "product_demand", label: "الإقبال وسرعة تصريف المنتج لدى العميل", emoji: "📈" }, { key: "product_weight", label: "دقة الاوزان ومتوسط وزن الطائر والدفعة", emoji: "⚖️" }, { key: "product_cleanliness", label: "نظافة المنتج وسلامة الأقفاص وتنظيم النقل", emoji: "🧼" }, { key: "product_consistency", label: "جودة المنتج وتجانس الأوزان في الدفعة", emoji: "🎯" }, { key: "product_shelf", label: "نظافة المنتج وانخفاض النفوق ومقاومة الإجهاد", emoji: "🧊" }, { key: "product_availability", label: "توفر المنتج بالدفعات والأوزان المطلوبة باستمرار", emoji: "🔄" } ] }
     };
 
-    function getAxesForProduct(productKey) {
-      const prodAxis = PRODUCT_AXES[productKey] || PRODUCT_AXES.whole_frozen;
-      return [SALES_AXIS, prodAxis, STAFF_AXIS];
-    }
+    function getAxesForProduct(productKey) { const prodAxis = PRODUCT_AXES[productKey] || PRODUCT_AXES.whole_frozen; return [SALES_AXIS, prodAxis, STAFF_AXIS]; }
+    function getSharedItemKeys() { return [...SALES_AXIS.items, ...STAFF_AXIS.items].map(item => item.key); }
+    function getProductSpecificItemKeys(productKey) { const prodAxis = PRODUCT_AXES[productKey] || PRODUCT_AXES.whole_frozen; return prodAxis.items.map(item => item.key); }
+    function createEmptySharedScores() { const map = {}; getSharedItemKeys().forEach(key => { map[key] = null; }); return map; }
+    function createEmptyScoresForProduct(productKey) { const map = {}; getProductSpecificItemKeys(productKey).forEach(key => { map[key] = null; }); return map; }
+    function isValidScore(val) { const num = Number(val); return val !== null && val !== undefined && val !== "" && Number.isInteger(num) && num >= 1 && num <= 5; }
 
-    function getSharedItemKeys() {
-      return [...SALES_AXIS.items, ...STAFF_AXIS.items].map(item => item.key);
-    }
+    let currentProduct = "whole_frozen"; let sharedAxisScores = {}; let scoresByProduct = {}; let customizedProducts = {}; let selectedForReport = {}; let showUnansweredHighlight = false;
 
-    function getProductSpecificItemKeys(productKey) {
-      const prodAxis = PRODUCT_AXES[productKey] || PRODUCT_AXES.whole_frozen;
-      return prodAxis.items.map(item => item.key);
-    }
-
-    function createEmptySharedScores() {
-      const map = {};
-      getSharedItemKeys().forEach(key => {
-        map[key] = null;
-      });
-      return map;
-    }
-
-    function createEmptyScoresForProduct(productKey) {
-      const map = {};
-      getProductSpecificItemKeys(productKey).forEach(key => {
-        map[key] = null;
-      });
-      return map;
-    }
-
-    function isValidScore(val) {
-      const num = Number(val);
-      return val !== null && val !== undefined && val !== "" && Number.isInteger(num) && num >= 1 && num <= 5;
-    }
-
-    let currentProduct = "whole_frozen";
-    let sharedAxisScores = {};
-    let scoresByProduct = {};
-    let customizedProducts = {};
-    let selectedForReport = {};
-    let showUnansweredHighlight = false;
-
-    function resolveProductFromLocation() {
-      const urlParams = new URLSearchParams(window.location.search);
-      const qProduct = (urlParams.get("product") || "").trim();
-      if (PRODUCT_LABELS[qProduct]) {
-        return qProduct;
-      }
-      const rawHash = (window.location.hash || "").replace(/^#/, "").trim();
-      if (PRODUCT_LABELS[rawHash]) {
-        return rawHash;
-      }
-      return null;
-    }
-
-    function persistProductStorage(productKey) {
-      if (!PRODUCT_LABELS[productKey]) return;
-      const metrics = computeProductMetrics(productKey);
-      const payload = {
-        product: productKey,
-        product_label: PRODUCT_LABELS[productKey],
-        is_evaluated: metrics.answered_product_count > 0,
-        answered_product_count: metrics.answered_product_count,
-        total_product_count: metrics.total_product_count,
-        product_scores: metrics.product_scores,
-        shared_scores: metrics.shared_scores,
-        scores: metrics.scores,
-        product_avg_score: metrics.product_avg_score,
-        product_satisfaction_pct: metrics.product_satisfaction_pct,
-        avg_score: metrics.avg_score,
-        satisfaction_pct: metrics.satisfaction_pct,
-        updated_at: new Date().toISOString()
-      };
-      try {
-        localStorage.setItem(`${PER_PRODUCT_STORAGE_PREFIX}${productKey}`, JSON.stringify(payload));
-        const evaluatedList = Object.keys(PRODUCT_LABELS).filter(k => Boolean(customizedProducts[k]));
-        localStorage.setItem(EVALUATED_REGISTRY_KEY, JSON.stringify(evaluatedList));
-      } catch (_) {
-        // تجاهل قيود التخزين المحلي
-      }
-    }
-
-    function persistSharedAxesStorage() {
-      try {
-        const sharedMetrics = computeSharedAxesMetrics();
-        localStorage.setItem(SHARED_AXES_STORAGE_KEY, JSON.stringify({
-          scores: sharedMetrics.scores,
-          answered_shared_count: sharedMetrics.answered_shared_count,
-          total_shared_count: sharedMetrics.total_shared_count,
-          sales_avg_score: sharedMetrics.sales_avg_score,
-          staff_avg_score: sharedMetrics.staff_avg_score,
-          shared_avg_score: sharedMetrics.shared_avg_score,
-          shared_satisfaction_pct: sharedMetrics.shared_satisfaction_pct,
-          updated_at: new Date().toISOString()
-        }));
-      } catch (_) {
-        // تجاهل قيود التخزين المحلي
-      }
-    }
+    function resolveProductFromLocation() { const urlParams = new URLSearchParams(window.location.search); const qProduct = (urlParams.get("product") || "").trim(); if (PRODUCT_LABELS[qProduct]) { return qProduct; } const rawHash = (window.location.hash || "").replace(/^#/, "").trim(); if (PRODUCT_LABELS[rawHash]) { return rawHash; } return null; }
+    function persistProductStorage(productKey) { if (!PRODUCT_LABELS[productKey]) return; const metrics = computeProductMetrics(productKey); const payload = { product: productKey, product_label: PRODUCT_LABELS[productKey], is_evaluated: metrics.answered_product_count > 0, answered_product_count: metrics.answered_product_count, total_product_count: metrics.total_product_count, product_scores: metrics.product_scores, shared_scores: metrics.shared_scores, scores: metrics.scores, product_avg_score: metrics.product_avg_score, product_satisfaction_pct: metrics.product_satisfaction_pct, avg_score: metrics.avg_score, satisfaction_pct: metrics.satisfaction_pct, updated_at: new Date().toISOString() }; try { localStorage.setItem(`${PER_PRODUCT_STORAGE_PREFIX}${productKey}`, JSON.stringify(payload)); const evaluatedList = Object.keys(PRODUCT_LABELS).filter(k => Boolean(customizedProducts[k])); localStorage.setItem(EVALUATED_REGISTRY_KEY, JSON.stringify(evaluatedList)); } catch (_) {} }
+    function persistSharedAxesStorage() { try { const sharedMetrics = computeSharedAxesMetrics(); localStorage.setItem(SHARED_AXES_STORAGE_KEY, JSON.stringify({ scores: sharedMetrics.scores, answered_shared_count: sharedMetrics.answered_shared_count, total_shared_count: sharedMetrics.total_shared_count, sales_avg_score: sharedMetrics.sales_avg_score, staff_avg_score: sharedMetrics.staff_avg_score, shared_avg_score: sharedMetrics.shared_avg_score, shared_satisfaction_pct: sharedMetrics.shared_satisfaction_pct, updated_at: new Date().toISOString() })); } catch (_) {} }
 
     function initializeStateStore() {
-      const productKeys = Object.keys(PRODUCT_LABELS);
-      let loadedScores = null;
-      let loadedSelected = null;
-      let loadedShared = null;
-
-      try {
-        const rawShared = localStorage.getItem(SHARED_AXES_STORAGE_KEY);
-        if (rawShared) loadedShared = JSON.parse(rawShared);
-      } catch (_) {
-        loadedShared = null;
-      }
-
-      try {
-        const rawScores = localStorage.getItem(STORAGE_SCORES_KEY);
-        if (rawScores) loadedScores = JSON.parse(rawScores);
-      } catch (_) {
-        loadedScores = null;
-      }
-
-      try {
-        const rawSelected = localStorage.getItem(STORAGE_SELECTED_KEY);
-        if (rawSelected) loadedSelected = JSON.parse(rawSelected);
-      } catch (_) {
-        loadedSelected = null;
-      }
-
-      const emptyShared = createEmptySharedScores();
-      const sharedSource = (loadedShared && typeof loadedShared.scores === "object" && loadedShared.scores)
-        ? loadedShared.scores
-        : (loadedShared && typeof loadedShared === "object" ? loadedShared : {});
-
-      Object.keys(emptyShared).forEach(sKey => {
-        const rawVal = sharedSource[sKey];
-        sharedAxisScores[sKey] = isValidScore(rawVal) ? Number(rawVal) : null;
-      });
-
+      const productKeys = Object.keys(PRODUCT_LABELS); let loadedScores = null; let loadedSelected = null; let loadedShared = null;
+      try { const rawShared = localStorage.getItem(SHARED_AXES_STORAGE_KEY); if (rawShared) loadedShared = JSON.parse(rawShared); } catch (_) { loadedShared = null; }
+      try { const rawScores = localStorage.getItem(STORAGE_SCORES_KEY); if (rawScores) loadedScores = JSON.parse(rawScores); } catch (_) { loadedScores = null; }
+      try { const rawSelected = localStorage.getItem(STORAGE_SELECTED_KEY); if (rawSelected) loadedSelected = JSON.parse(rawSelected); } catch (_) { loadedSelected = null; }
+      const emptyShared = createEmptySharedScores(); const sharedSource = (loadedShared && typeof loadedShared.scores === "object" && loadedShared.scores) ? loadedShared.scores : (loadedShared && typeof loadedShared === "object" ? loadedShared : {});
+      Object.keys(emptyShared).forEach(sKey => { const rawVal = sharedSource[sKey]; sharedAxisScores[sKey] = isValidScore(rawVal) ? Number(rawVal) : null; });
       productKeys.forEach(pKey => {
-        const emptyMap = createEmptyScoresForProduct(pKey);
-        let savedMap = (loadedScores && typeof loadedScores[pKey] === "object" && loadedScores[pKey]) ? loadedScores[pKey] : {};
-
-        try {
-          const perProdRaw = localStorage.getItem(`${PER_PRODUCT_STORAGE_PREFIX}${pKey}`);
-          if (perProdRaw) {
-            const perProdObj = JSON.parse(perProdRaw);
-            const candidateScores = (perProdObj && typeof perProdObj.product_scores === "object" && perProdObj.product_scores)
-              ? perProdObj.product_scores
-              : (perProdObj && typeof perProdObj.scores === "object" && perProdObj.scores ? perProdObj.scores : null);
-            if (candidateScores) {
-              savedMap = Object.assign({}, savedMap, candidateScores);
-            }
-          }
-        } catch (_) {
-          // تجاهل خطأ القراءة الفردية
-        }
-
-        const merged = {};
-        let answeredCount = 0;
-
-        Object.keys(emptyMap).forEach(itemKey => {
-          const rawVal = savedMap[itemKey];
-          if (isValidScore(rawVal)) {
-            merged[itemKey] = Number(rawVal);
-            answeredCount++;
-          } else {
-            merged[itemKey] = null;
-          }
-        });
-
-        scoresByProduct[pKey] = merged;
-        customizedProducts[pKey] = answeredCount > 0;
+        const emptyMap = createEmptyScoresForProduct(pKey); let savedMap = (loadedScores && typeof loadedScores[pKey] === "object" && loadedScores[pKey]) ? loadedScores[pKey] : {};
+        try { const perProdRaw = localStorage.getItem(`${PER_PRODUCT_STORAGE_PREFIX}${pKey}`); if (perProdRaw) { const perProdObj = JSON.parse(perProdRaw); const candidateScores = (perProdObj && typeof perProdObj.product_scores === "object" && perProdObj.product_scores) ? perProdObj.product_scores : (perProdObj && typeof perProdObj.scores === "object" && perProdObj.scores ? perProdObj.scores : null); if (candidateScores) { savedMap = Object.assign({}, savedMap, candidateScores); } } } catch (_) {}
+        const merged = {}; let answeredCount = 0;
+        Object.keys(emptyMap).forEach(itemKey => { const rawVal = savedMap[itemKey]; if (isValidScore(rawVal)) { merged[itemKey] = Number(rawVal); answeredCount++; } else { merged[itemKey] = null; } });
+        scoresByProduct[pKey] = merged; customizedProducts[pKey] = answeredCount > 0;
       });
-
-      productKeys.forEach(pKey => {
-        if (loadedSelected && typeof loadedSelected[pKey] === "boolean") {
-          selectedForReport[pKey] = loadedSelected[pKey];
-        } else {
-          selectedForReport[pKey] = Boolean(customizedProducts[pKey]);
-        }
-      });
+      productKeys.forEach(pKey => { if (loadedSelected && typeof loadedSelected[pKey] === "boolean") { selectedForReport[pKey] = loadedSelected[pKey]; } else { selectedForReport[pKey] = Boolean(customizedProducts[pKey]); } });
     }
 
-    function persistStateStore(changedProductKey = null) {
-      try {
-        localStorage.setItem(STORAGE_SCORES_KEY, JSON.stringify(scoresByProduct));
-        localStorage.setItem(STORAGE_SELECTED_KEY, JSON.stringify(selectedForReport));
-      } catch (_) {
-        // تجاهل قيود التخزين المحلي
-      }
-
-      persistSharedAxesStorage();
-
-      if (changedProductKey) {
-        persistProductStorage(changedProductKey);
-      } else {
-        Object.keys(PRODUCT_LABELS).forEach(pKey => persistProductStorage(pKey));
-      }
-    }
+    function persistStateStore(changedProductKey = null) { try { localStorage.setItem(STORAGE_SCORES_KEY, JSON.stringify(scoresByProduct)); localStorage.setItem(STORAGE_SELECTED_KEY, JSON.stringify(selectedForReport)); } catch (_) {} persistSharedAxesStorage(); if (changedProductKey) { persistProductStorage(changedProductKey); } else { Object.keys(PRODUCT_LABELS).forEach(pKey => persistProductStorage(pKey)); } }
 
     function computeSharedAxesMetrics() {
-      const sharedScores = {};
-      let salesSum = 0;
-      let salesCount = 0;
-      SALES_AXIS.items.forEach(item => {
-        const rawVal = sharedAxisScores[item.key];
-        if (isValidScore(rawVal)) {
-          const val = Number(rawVal);
-          sharedScores[item.key] = val;
-          salesSum += val;
-          salesCount++;
-        } else {
-          sharedScores[item.key] = null;
-        }
-      });
-
-      let staffSum = 0;
-      let staffCount = 0;
-      STAFF_AXIS.items.forEach(item => {
-        const rawVal = sharedAxisScores[item.key];
-        if (isValidScore(rawVal)) {
-          const val = Number(rawVal);
-          sharedScores[item.key] = val;
-          staffSum += val;
-          staffCount++;
-        } else {
-          sharedScores[item.key] = null;
-        }
-      });
-
-      const totalCount = SALES_AXIS.items.length + STAFF_AXIS.items.length;
-      const answeredSharedCount = salesCount + staffCount;
-      const salesAvg = salesCount > 0 ? Number((salesSum / salesCount).toFixed(2)) : null;
-      const staffAvg = staffCount > 0 ? Number((staffSum / staffCount).toFixed(2)) : null;
-      const sharedAvg = answeredSharedCount > 0 ? Number(((salesSum + staffSum) / answeredSharedCount).toFixed(2)) : null;
-      const sharedPct = sharedAvg !== null ? Number((((sharedAvg - 1) / 4) * 100).toFixed(1)) : null;
-
-      return {
-        scores: sharedScores,
-        answered_sales_count: salesCount,
-        total_sales_count: SALES_AXIS.items.length,
-        answered_staff_count: staffCount,
-        total_staff_count: STAFF_AXIS.items.length,
-        answered_shared_count: answeredSharedCount,
-        total_shared_count: totalCount,
-        sales_avg_score: salesAvg,
-        staff_avg_score: staffAvg,
-        shared_avg_score: sharedAvg,
-        shared_satisfaction_pct: sharedPct
-      };
+      const sharedScores = {}; let salesSum = 0; let salesCount = 0;
+      SALES_AXIS.items.forEach(item => { const rawVal = sharedAxisScores[item.key]; if (isValidScore(rawVal)) { const val = Number(rawVal); sharedScores[item.key] = val; salesSum += val; salesCount++; } else { sharedScores[item.key] = null; } });
+      let staffSum = 0; let staffCount = 0;
+      STAFF_AXIS.items.forEach(item => { const rawVal = sharedAxisScores[item.key]; if (isValidScore(rawVal)) { const val = Number(rawVal); sharedScores[item.key] = val; staffSum += val; staffCount++; } else { sharedScores[item.key] = null; } });
+      const totalCount = SALES_AXIS.items.length + STAFF_AXIS.items.length; const answeredSharedCount = salesCount + staffCount; const salesAvg = salesCount > 0 ? Number((salesSum / salesCount).toFixed(2)) : null; const staffAvg = staffCount > 0 ? Number((staffSum / staffCount).toFixed(2)) : null; const sharedAvg = answeredSharedCount > 0 ? Number(((salesSum + staffSum) / answeredSharedCount).toFixed(2)) : null; const sharedPct = sharedAvg !== null ? Number((((sharedAvg - 1) / 4) * 100).toFixed(1)) : null;
+      return { scores: sharedScores, answered_sales_count: salesCount, total_sales_count: SALES_AXIS.items.length, answered_staff_count: staffCount, total_staff_count: STAFF_AXIS.items.length, answered_shared_count: answeredSharedCount, total_shared_count: totalCount, sales_avg_score: salesAvg, staff_avg_score: staffAvg, shared_avg_score: sharedAvg, shared_satisfaction_pct: sharedPct };
     }
 
     function computeProductMetrics(productKey) {
-      const prodAxis = PRODUCT_AXES[productKey] || PRODUCT_AXES.whole_frozen;
-      const prodItems = prodAxis.items;
-      const prodMap = scoresByProduct[productKey] || createEmptyScoresForProduct(productKey);
-      const productScores = {};
-      let prodSum = 0;
-      let prodAnsweredCount = 0;
-
-      prodItems.forEach(item => {
-        const rawVal = prodMap[item.key];
-        if (isValidScore(rawVal)) {
-          const val = Number(rawVal);
-          productScores[item.key] = val;
-          prodSum += val;
-          prodAnsweredCount++;
-        } else {
-          productScores[item.key] = null;
-        }
-      });
-
-      const productAvg = prodAnsweredCount > 0 ? Number((prodSum / prodAnsweredCount).toFixed(2)) : null;
-      const productPct = productAvg !== null ? Number((((productAvg - 1) / 4) * 100).toFixed(1)) : null;
-
-      const sharedMetrics = computeSharedAxesMetrics();
-      const allScores = Object.assign({}, sharedMetrics.scores, productScores);
-      const answeredValues = Object.values(allScores).filter(v => isValidScore(v));
-      const totalItemsCount = prodItems.length + sharedMetrics.total_shared_count;
-      const overallAvg = answeredValues.length > 0
-        ? Number((answeredValues.reduce((acc, v) => acc + v, 0) / answeredValues.length).toFixed(2))
-        : null;
-      const overallPct = overallAvg !== null ? Number((((overallAvg - 1) / 4) * 100).toFixed(1)) : null;
-
-      return {
-        product_scores: productScores,
-        shared_scores: sharedMetrics.scores,
-        scores: allScores,
-        answered_product_count: prodAnsweredCount,
-        total_product_count: prodItems.length,
-        answered_total_count: answeredValues.length,
-        total_items_count: totalItemsCount,
-        product_avg_score: productAvg,
-        product_satisfaction_pct: productPct,
-        shared_avg_score: sharedMetrics.shared_avg_score,
-        shared_satisfaction_pct: sharedMetrics.shared_satisfaction_pct,
-        avg_score: overallAvg,
-        satisfaction_pct: overallPct,
-        is_customized: prodAnsweredCount > 0,
-        is_product_complete: prodAnsweredCount === prodItems.length,
-        is_all_complete: answeredValues.length === totalItemsCount
-      };
+      const prodAxis = PRODUCT_AXES[productKey] || PRODUCT_AXES.whole_frozen; const prodItems = prodAxis.items; const prodMap = scoresByProduct[productKey] || createEmptyScoresForProduct(productKey); const productScores = {}; let prodSum = 0; let prodAnsweredCount = 0;
+      prodItems.forEach(item => { const rawVal = prodMap[item.key]; if (isValidScore(rawVal)) { const val = Number(rawVal); productScores[item.key] = val; prodSum += val; prodAnsweredCount++; } else { productScores[item.key] = null; } });
+      const productAvg = prodAnsweredCount > 0 ? Number((prodSum / prodAnsweredCount).toFixed(2)) : null; const productPct = productAvg !== null ? Number((((productAvg - 1) / 4) * 100).toFixed(1)) : null;
+      const sharedMetrics = computeSharedAxesMetrics(); const allScores = Object.assign({}, sharedMetrics.scores, productScores); const answeredValues = Object.values(allScores).filter(v => isValidScore(v)); const totalItemsCount = prodItems.length + sharedMetrics.total_shared_count; const overallAvg = answeredValues.length > 0 ? Number((answeredValues.reduce((acc, v) => acc + v, 0) / answeredValues.length).toFixed(2)) : null; const overallPct = overallAvg !== null ? Number((((overallAvg - 1) / 4) * 100).toFixed(1)) : null;
+      return { product_scores: productScores, shared_scores: sharedMetrics.scores, scores: allScores, answered_product_count: prodAnsweredCount, total_product_count: prodItems.length, answered_total_count: answeredValues.length, total_items_count: totalItemsCount, product_avg_score: productAvg, product_satisfaction_pct: productPct, shared_avg_score: sharedMetrics.shared_avg_score, shared_satisfaction_pct: sharedMetrics.shared_satisfaction_pct, avg_score: overallAvg, satisfaction_pct: overallPct, is_customized: prodAnsweredCount > 0, is_product_complete: prodAnsweredCount === prodItems.length, is_all_complete: answeredValues.length === totalItemsCount };
     }
 
     function renderProductChipsAndScope() {
-      const productKeys = Object.keys(PRODUCT_LABELS);
-      let evaluatedCount = 0;
-
+      const productKeys = Object.keys(PRODUCT_LABELS); let evaluatedCount = 0;
       productKeys.forEach(pKey => {
-        const metrics = computeProductMetrics(pKey);
-        if (metrics.is_customized) evaluatedCount++;
-
-        const btn = document.querySelector(`.tab-btn[data-product="${pKey}"]`);
-        if (btn) {
-          btn.classList.toggle("has-custom", metrics.is_customized);
-        }
-
-        const chip = document.getElementById(`chip_${pKey}`);
-        if (chip) {
-          if (metrics.answered_product_count === 0) {
-            chip.textContent = `غير مقيّم (0/${metrics.total_product_count})`;
-          } else if (metrics.is_product_complete) {
-            chip.textContent = `✓ مكتمل (${metrics.product_avg_score.toFixed(2)} • ${metrics.product_satisfaction_pct.toFixed(0)}%)`;
-          } else {
-            chip.textContent = `قيد التقييم (${metrics.answered_product_count}/${metrics.total_product_count})`;
-          }
-        }
+        const metrics = computeProductMetrics(pKey); if (metrics.is_customized) evaluatedCount++;
+        const btn = document.querySelector(`.tab-btn[data-product="${pKey}"]`); if (btn) { btn.classList.toggle("has-custom", metrics.is_customized); }
+        const chip = document.getElementById(`chip_${pKey}`); if (chip) { if (metrics.answered_product_count === 0) { chip.textContent = `غير مقيّم (0/${metrics.total_product_count})`; } else if (metrics.is_product_complete) { chip.textContent = `✓ مكتمل (${metrics.product_avg_score.toFixed(2)} • ${metrics.product_satisfaction_pct.toFixed(0)}%)`; } else { chip.textContent = `قيد التقييم (${metrics.answered_product_count}/${metrics.total_product_count})`; } }
       });
-
-      const countBadge = document.getElementById("evaluatedProductsCountBadge");
-      if (countBadge) {
-        countBadge.textContent = `📌 ${evaluatedCount} منتجات مقيّمة من ${productKeys.length}`;
-      }
-
+      const countBadge = document.getElementById("evaluatedProductsCountBadge"); if (countBadge) { countBadge.textContent = `📌 ${evaluatedCount} منتجات مقيّمة من ${productKeys.length}`; }
       const scopeChipsContainer = document.getElementById("reportScopeChips");
       if (scopeChipsContainer) {
         scopeChipsContainer.innerHTML = "";
         productKeys.forEach(pKey => {
-          const isChecked = Boolean(selectedForReport[pKey]);
-          const labelEl = document.createElement("label");
-          labelEl.className = `scope-chip ${isChecked ? "selected" : ""}`;
-
-          const cb = document.createElement("input");
-          cb.type = "checkbox";
-          cb.checked = isChecked;
-          cb.onchange = () => toggleProductInReport(pKey, cb.checked);
-
-          const emojiSpan = document.createElement("span");
-          emojiSpan.textContent = PRODUCT_EMOJIS[pKey] || "📦";
-
-          const shortName = PRODUCT_LABELS[pKey].split(" (")[0];
-          const textSpan = document.createElement("span");
-          const pMetrics = computeProductMetrics(pKey);
-          textSpan.textContent = pMetrics.is_product_complete
-            ? `${shortName} ✓`
-            : (pMetrics.answered_product_count > 0 ? `${shortName} (${pMetrics.answered_product_count}/${pMetrics.total_product_count})` : shortName);
-
-          labelEl.appendChild(cb);
-          labelEl.appendChild(emojiSpan);
-          labelEl.appendChild(textSpan);
-          scopeChipsContainer.appendChild(labelEl);
+          const isChecked = Boolean(selectedForReport[pKey]); const labelEl = document.createElement("label"); labelEl.className = `scope-chip ${isChecked ? "selected" : ""}`;
+          const cb = document.createElement("input"); cb.type = "checkbox"; cb.checked = isChecked; cb.onchange = () => toggleProductInReport(pKey, cb.checked);
+          const emojiSpan = document.createElement("span"); emojiSpan.textContent = PRODUCT_EMOJIS[pKey] || "📦";
+          const shortName = PRODUCT_LABELS[pKey].split(" (")[0]; const textSpan = document.createElement("span"); const pMetrics = computeProductMetrics(pKey);
+          textSpan.textContent = pMetrics.is_product_complete ? `${shortName} ✓` : (pMetrics.answered_product_count > 0 ? `${shortName} (${pMetrics.answered_product_count}/${pMetrics.total_product_count})` : shortName);
+          labelEl.appendChild(cb); labelEl.appendChild(emojiSpan); labelEl.appendChild(textSpan); scopeChipsContainer.appendChild(labelEl);
         });
       }
-
-      const includedKeys = getProductsIncludedInReport();
-      const selectedCount = includedKeys.length;
-      const scopeSummaryEl = document.getElementById("reportScopeSummaryText");
-      if (scopeSummaryEl) {
-        scopeSummaryEl.textContent = selectedCount > 0
-          ? `📨 المنتجات المشمولة في رسالة الواتساب الموحدة (${selectedCount} منتج):`
-          : "📨 المنتجات المشمولة في رسالة الواتساب الموحدة (0 منتجات مقيّمة بعد):";
-      }
-
-      const submitBtnText = document.getElementById("submitBtnText");
-      if (submitBtnText) {
-        submitBtnText.textContent = selectedCount > 1
-          ? `حفظ في النظام وإرسال (${selectedCount} منتجات) إلى واتساب دفعة واحدة`
-          : "حفظ في النظام وإرسال إلى واتساب دفعة واحدة";
-      }
-
+      const includedKeys = getProductsIncludedInReport(); const selectedCount = includedKeys.length;
+      const scopeSummaryEl = document.getElementById("reportScopeSummaryText"); if (scopeSummaryEl) { scopeSummaryEl.textContent = selectedCount > 0 ? `📨 المنتجات المشمولة في رسالة الواتساب الموحدة (${selectedCount} منتج):` : "📨 المنتجات المشمولة في رسالة الواتساب الموحدة (0 منتجات مقيّمة بعد):"; }
+      const submitBtnText = document.getElementById("submitBtnText"); if (submitBtnText) { submitBtnText.textContent = selectedCount > 1 ? `حفظ في النظام وإرسال (${selectedCount} منتجات) إلى واتساب دفعة واحدة` : "حفظ في النظام وإرسال إلى واتساب دفعة واحدة"; }
       const summaryStrip = document.getElementById("evaluatedProductsSummaryStrip");
       if (summaryStrip) {
         const evaluatedKeys = productKeys.filter(k => Boolean(customizedProducts[k]));
-        if (evaluatedKeys.length > 0) {
-          const names = evaluatedKeys.map(k => {
-            const pm = computeProductMetrics(k);
-            return `${PRODUCT_EMOJIS[k] || "📦"} ${PRODUCT_LABELS[k].split(" (")[0]} (${pm.answered_product_count}/${pm.total_product_count})`;
-          }).join(" • ");
-          summaryStrip.textContent = `📌 المنتجات المقيّمة حالياً (${evaluatedKeys.length}): ${names}`;
-        } else {
-          summaryStrip.textContent = "📌 لم يتم تقييم أي منتج بعد — اختر التقييم المناسب لكل بند أثناء تعبئة الاستبيان.";
-        }
+        if (evaluatedKeys.length > 0) { const names = evaluatedKeys.map(k => { const pm = computeProductMetrics(k); return `${PRODUCT_EMOJIS[k] || "📦"} ${PRODUCT_LABELS[k].split(" (")[0]} (${pm.answered_product_count}/${pm.total_product_count})`; }).join(" • "); summaryStrip.textContent = `📌 المنتجات المقيّمة حالياً (${evaluatedKeys.length}): ${names}`; } else { summaryStrip.textContent = "📌 لم يتم تقييم أي منتج بعد — اختر التقييم المناسب لكل بند أثناء تعبئة الاستبيان."; }
       }
     }
 
-    function toggleProductInReport(productKey, checked) {
-      selectedForReport[productKey] = Boolean(checked);
-      persistStateStore();
-      renderProductChipsAndScope();
-    }
-
-    function selectEvaluatedProductsForReport() {
-      const productKeys = Object.keys(PRODUCT_LABELS);
-      productKeys.forEach(pKey => {
-        selectedForReport[pKey] = Boolean(customizedProducts[pKey]);
-      });
-      persistStateStore();
-      renderProductChipsAndScope();
-    }
-
-    function selectAllProductsForReport() {
-      Object.keys(PRODUCT_LABELS).forEach(pKey => {
-        selectedForReport[pKey] = true;
-      });
-      persistStateStore();
-      renderProductChipsAndScope();
-    }
-
-    function clearAllEvaluatedProducts() {
-      const productKeys = Object.keys(PRODUCT_LABELS);
-      sharedAxisScores = createEmptySharedScores();
-      productKeys.forEach(pKey => {
-        scoresByProduct[pKey] = createEmptyScoresForProduct(pKey);
-        customizedProducts[pKey] = false;
-        selectedForReport[pKey] = false;
-      });
-      showUnansweredHighlight = false;
-      persistStateStore();
-      renderForm();
-      calculateStats();
-      const statusBox = document.getElementById("statusBox");
-      statusBox.className = "status-msg status-ok";
-      statusBox.textContent = "🗑️ تم مسح جميع التقييمات وإعادة جميع البنود غير محددة.";
-    }
-
+    function toggleProductInReport(productKey, checked) { selectedForReport[productKey] = Boolean(checked); persistStateStore(); renderProductChipsAndScope(); }
+    function selectEvaluatedProductsForReport() { const productKeys = Object.keys(PRODUCT_LABELS); productKeys.forEach(pKey => { selectedForReport[pKey] = Boolean(customizedProducts[pKey]); }); persistStateStore(); renderProductChipsAndScope(); }
+    function selectAllProductsForReport() { Object.keys(PRODUCT_LABELS).forEach(pKey => { selectedForReport[pKey] = true; }); persistStateStore(); renderProductChipsAndScope(); }
+    function clearAllEvaluatedProducts() { const productKeys = Object.keys(PRODUCT_LABELS); sharedAxisScores = createEmptySharedScores(); productKeys.forEach(pKey => { scoresByProduct[pKey] = createEmptyScoresForProduct(pKey); customizedProducts[pKey] = false; selectedForReport[pKey] = false; }); showUnansweredHighlight = false; persistStateStore(); renderForm(); calculateStats(); const statusBox = document.getElementById("statusBox"); statusBox.className = "status-msg status-ok"; statusBox.textContent = "🗑️ تم مسح جميع التقييمات وإعادة جميع البنود غير محددة."; }
     function fillUnratedWithDefault(defaultScore = 3) {
       let filledCount = 0;
-
-      SALES_AXIS.items.forEach(item => {
-        if (!isValidScore(sharedAxisScores[item.key])) {
-          sharedAxisScores[item.key] = defaultScore;
-          filledCount++;
-        }
-      });
-
-      STAFF_AXIS.items.forEach(item => {
-        if (!isValidScore(sharedAxisScores[item.key])) {
-          sharedAxisScores[item.key] = defaultScore;
-          filledCount++;
-        }
-      });
-
-      if (!scoresByProduct[currentProduct]) {
-        scoresByProduct[currentProduct] = createEmptyScoresForProduct(currentProduct);
-      }
-
+      SALES_AXIS.items.forEach(item => { if (!isValidScore(sharedAxisScores[item.key])) { sharedAxisScores[item.key] = defaultScore; filledCount++; } });
+      STAFF_AXIS.items.forEach(item => { if (!isValidScore(sharedAxisScores[item.key])) { sharedAxisScores[item.key] = defaultScore; filledCount++; } });
+      if (!scoresByProduct[currentProduct]) { scoresByProduct[currentProduct] = createEmptyScoresForProduct(currentProduct); }
       const prodAxis = PRODUCT_AXES[currentProduct] || PRODUCT_AXES.whole_frozen;
-      prodAxis.items.forEach(item => {
-        if (!isValidScore(scoresByProduct[currentProduct][item.key])) {
-          scoresByProduct[currentProduct][item.key] = defaultScore;
-          filledCount++;
-        }
-      });
-
-      customizedProducts[currentProduct] = true;
-      selectedForReport[currentProduct] = true;
-      showUnansweredHighlight = false;
-      persistStateStore(currentProduct);
-      renderForm();
-      calculateStats();
-
-      const statusBox = document.getElementById("statusBox");
-      statusBox.className = "status-msg status-ok";
-      if (filledCount > 0) {
-        statusBox.textContent = `⭐ تم تعيين التقييم الافتراضي (${defaultScore}) لـ ${filledCount} بنداً غير مقيّم في هذا الاستبيان.`;
-      } else {
-        statusBox.textContent = "✅ جميع بنود الاستبيان الحالي مقيّمة بالفعل.";
-      }
+      prodAxis.items.forEach(item => { if (!isValidScore(scoresByProduct[currentProduct][item.key])) { scoresByProduct[currentProduct][item.key] = defaultScore; filledCount++; } });
+      customizedProducts[currentProduct] = true; selectedForReport[currentProduct] = true; showUnansweredHighlight = false; persistStateStore(currentProduct); renderForm(); calculateStats();
+      const statusBox = document.getElementById("statusBox"); statusBox.className = "status-msg status-ok";
+      if (filledCount > 0) { statusBox.textContent = `⭐ تم تعيين التقييم الافتراضي (${defaultScore}) لـ ${filledCount} بنداً غير مقيّم في هذا الاستبيان.`; } else { statusBox.textContent = "✅ جميع بنود الاستبيان الحالي مقيّمة بالفعل."; }
     }
 
     initializeStateStore();
-
-    // شعار SVG احتياطي في حال تعذر تحميل ملف زايلكو.jpg
-    const fallbackLogoSvg = "data:image/svg+xml;charset=UTF-8," + encodeURIComponent(`
-      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120">
-        <circle cx="60" cy="60" r="58" fill="#1b5e2e"/>
-        <circle cx="60" cy="60" r="50" fill="none" stroke="#7ec850" stroke-width="3"/>
-        <text x="60" y="56" text-anchor="middle" fill="#ffffff" font-family="Arial, sans-serif" font-size="20" font-weight="bold">ZAILCO</text>
-        <text x="60" y="78" text-anchor="middle" fill="#d8f5e0" font-family="Arial, sans-serif" font-size="13" font-weight="bold">الزيلعي</text>
-      </svg>
-    `);
-
+    const fallbackLogoSvg = "data:image/svg+xml;charset=UTF-8," + encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120"><circle cx="60" cy="60" r="58" fill="#1b5e2e"/><circle cx="60" cy="60" r="50" fill="none" stroke="#7ec850" stroke-width="3"/><text x="60" y="56" text-anchor="middle" fill="#ffffff" font-family="Arial, sans-serif" font-size="20" font-weight="bold">ZAILCO</text><text x="60" y="78" text-anchor="middle" fill="#d8f5e0" font-family="Arial, sans-serif" font-size="13" font-weight="bold">الزيلعي</text></svg>`);
     const logoImg = document.getElementById("companyLogo");
-    if (logoImg) {
-      logoImg.addEventListener("error", () => {
-        if (logoImg.src !== fallbackLogoSvg) {
-          logoImg.src = fallbackLogoSvg;
-        }
-      });
-    }
+    if (logoImg) { logoImg.addEventListener("error", () => { if (logoImg.src !== fallbackLogoSvg) { logoImg.src = fallbackLogoSvg; } }); }
 
-    const initialProduct = resolveProductFromLocation();
-    if (initialProduct) {
-      currentProduct = initialProduct;
-    }
-
+    const initialProduct = resolveProductFromLocation(); if (initialProduct) { currentProduct = initialProduct; }
     document.getElementById("survey_date").valueAsDate = new Date();
 
-    function syncTabs() {
-      document.querySelectorAll(".tab-btn").forEach(btn => {
-        btn.classList.toggle("active", btn.dataset.product === currentProduct);
-      });
-      const badge = document.getElementById("activeProductTitleBadge");
-      if (badge) {
-        const emoji = PRODUCT_EMOJIS[currentProduct] || "📦";
-        const shortName = (PRODUCT_LABELS[currentProduct] || "").split(" (")[0];
-        badge.textContent = `${emoji} ${shortName}`;
-      }
-    }
-
-    function updateRowCaption(key, score) {
-      const cap = document.getElementById(`caption_${key}`);
-      if (cap) {
-        if (isValidScore(score)) {
-          cap.textContent = SCORE_DESCRIPTIONS[score] || "";
-          cap.classList.remove("pending");
-        } else {
-          cap.textContent = PENDING_SCORE_TEXT;
-          cap.classList.add("pending");
-        }
-      }
-      const rowEl = document.getElementById(`row_${key}`);
-      if (rowEl && isValidScore(score)) {
-        rowEl.classList.remove("unanswered-highlight");
-      }
-    }
+    function syncTabs() { document.querySelectorAll(".tab-btn").forEach(btn => { btn.classList.toggle("active", btn.dataset.product === currentProduct); }); const badge = document.getElementById("activeProductTitleBadge"); if (badge) { const emoji = PRODUCT_EMOJIS[currentProduct] || "📦"; const shortName = (PRODUCT_LABELS[currentProduct] || "").split(" (")[0]; badge.textContent = `${emoji} ${shortName}`; } }
+    function updateRowCaption(key, score) { const cap = document.getElementById(`caption_${key}`); if (cap) { if (isValidScore(score)) { cap.textContent = SCORE_DESCRIPTIONS[score] || ""; cap.classList.remove("pending"); } else { cap.textContent = PENDING_SCORE_TEXT; cap.classList.add("pending"); } } const rowEl = document.getElementById(`row_${key}`); if (rowEl && isValidScore(score)) { rowEl.classList.remove("unanswered-highlight"); } }
 
     function renderForm() {
-      const container = document.getElementById("axesContainer");
-      container.innerHTML = "";
-      let counter = 1;
-      const activeAxes = getAxesForProduct(currentProduct);
-      const prodScores = scoresByProduct[currentProduct] || {};
-
+      const container = document.getElementById("axesContainer"); container.innerHTML = ""; let counter = 1; const activeAxes = getAxesForProduct(currentProduct); const prodScores = scoresByProduct[currentProduct] || {};
       activeAxes.forEach(axis => {
-        const block = document.createElement("div");
-        block.className = "axis-block";
-
-        const titleDiv = document.createElement("div");
-        titleDiv.className = "axis-title";
-        const modeTag = axis.isShared ? "ثابت مشترك" : "متغير للمنتج";
-        titleDiv.innerHTML = `
-          <span class="axis-heading"><span aria-hidden="true">${axis.emoji || "📌"}</span><span>${axis.title}</span></span>
-          <span class="axis-count">${axis.items.length} بنود • ${modeTag}</span>
-        `;
+        const block = document.createElement("div"); block.className = "axis-block";
+        const titleDiv = document.createElement("div"); titleDiv.className = "axis-title"; const modeTag = axis.isShared ? "ثابت مشترك" : "متغير للمنتج";
+        titleDiv.innerHTML = `<span class="axis-heading"><span aria-hidden="true">${axis.emoji || "📌"}</span><span>${axis.title}</span></span><span class="axis-count">${axis.items.length} بنود • ${modeTag}</span>`;
         block.appendChild(titleDiv);
-
         axis.items.forEach(item => {
-          const row = document.createElement("div");
-          row.className = "question-row";
-          row.id = `row_${item.key}`;
-
-          const rawVal = axis.isShared ? sharedAxisScores[item.key] : prodScores[item.key];
-          const currentVal = isValidScore(rawVal) ? Number(rawVal) : null;
-
-          if (showUnansweredHighlight && currentVal === null) {
-            row.classList.add("unanswered-highlight");
-          }
-
+          const row = document.createElement("div"); row.className = "question-row"; row.id = `row_${item.key}`;
+          const rawVal = axis.isShared ? sharedAxisScores[item.key] : prodScores[item.key]; const currentVal = isValidScore(rawVal) ? Number(rawVal) : null;
+          if (showUnansweredHighlight && currentVal === null) { row.classList.add("unanswered-highlight"); }
           let radiosHtml = "";
-          for (let score = 1; score <= 5; score++) {
-            const checked = currentVal === score ? "checked" : "";
-            const id = `${axis.isShared ? "shared" : currentProduct}_${item.key}_${score}`;
-            radiosHtml += `
-              <input type="radio" id="${id}" name="${item.key}" value="${score}" ${checked} onchange="onScoreChange('${item.key}', ${score}, ${Boolean(axis.isShared)})" />
-              <label for="${id}" title="${SCORE_DESCRIPTIONS[score]}">${score}</label>
-            `;
-          }
-
-          const captionText = currentVal !== null ? SCORE_DESCRIPTIONS[currentVal] : PENDING_SCORE_TEXT;
-          const captionClass = currentVal !== null ? "score-caption" : "score-caption pending";
-
-          row.innerHTML = `
-            <div class="q-label">
-              <span class="q-num">${counter++}</span>
-              <span aria-hidden="true">${item.emoji || "•"}</span>
-              <span>${item.label}</span>
-            </div>
-            <div class="rating-panel">
-              <div class="rating-group">${radiosHtml}</div>
-              <div class="${captionClass}" id="caption_${item.key}">${captionText}</div>
-            </div>
-          `;
+          for (let score = 1; score <= 5; score++) { const checked = currentVal === score ? "checked" : ""; const id = `${axis.isShared ? "shared" : currentProduct}_${item.key}_${score}`; radiosHtml += `<input type="radio" id="${id}" name="${item.key}" value="${score}" ${checked} onchange="onScoreChange('${item.key}', ${score}, ${Boolean(axis.isShared)})" /><label for="${id}" title="${SCORE_DESCRIPTIONS[score]}">${score}</label>`; }
+          const captionText = currentVal !== null ? SCORE_DESCRIPTIONS[currentVal] : PENDING_SCORE_TEXT; const captionClass = currentVal !== null ? "score-caption" : "score-caption pending";
+          row.innerHTML = `<div class="q-label"><span class="q-num">${counter++}</span><span aria-hidden="true">${item.emoji || "•"}</span><span>${item.label}</span></div><div class="rating-panel"><div class="rating-group">${radiosHtml}</div><div class="${captionClass}" id="caption_${item.key}">${captionText}</div></div>`;
           block.appendChild(row);
         });
-
         container.appendChild(block);
       });
-
-      updateProgressBar();
-      renderProductChipsAndScope();
+      updateProgressBar(); renderProductChipsAndScope();
     }
 
     function onScoreChange(key, score, isShared = false) {
       const numericScore = Number(score);
-      if (isShared) {
-        sharedAxisScores[key] = numericScore;
-        persistStateStore(null);
-        updateRowCaption(key, numericScore);
-        updateProgressBar();
-        calculateStats();
-        renderProductChipsAndScope();
-        return;
-      }
-
-      if (!scoresByProduct[currentProduct]) {
-        scoresByProduct[currentProduct] = createEmptyScoresForProduct(currentProduct);
-      }
-      scoresByProduct[currentProduct][key] = numericScore;
-      customizedProducts[currentProduct] = true;
-      selectedForReport[currentProduct] = true;
-      persistStateStore(currentProduct);
-      updateRowCaption(key, numericScore);
-      updateProgressBar();
-      calculateStats();
-      renderProductChipsAndScope();
+      if (isShared) { sharedAxisScores[key] = numericScore; persistStateStore(null); updateRowCaption(key, numericScore); updateProgressBar(); calculateStats(); renderProductChipsAndScope(); return; }
+      if (!scoresByProduct[currentProduct]) { scoresByProduct[currentProduct] = createEmptyScoresForProduct(currentProduct); }
+      scoresByProduct[currentProduct][key] = numericScore; customizedProducts[currentProduct] = true; selectedForReport[currentProduct] = true;
+      persistStateStore(currentProduct); updateRowCaption(key, numericScore); updateProgressBar(); calculateStats(); renderProductChipsAndScope();
     }
 
-    function clearCurrentProductSelection() {
-      scoresByProduct[currentProduct] = createEmptyScoresForProduct(currentProduct);
-      customizedProducts[currentProduct] = false;
-      selectedForReport[currentProduct] = false;
-      persistStateStore(currentProduct);
-      renderForm();
-      calculateStats();
-      const statusBox = document.getElementById("statusBox");
-      statusBox.className = "status-msg status-ok";
-      statusBox.textContent = `↺ تم مسح تحديد بنود المحور الثاني لمنتج (${PRODUCT_LABELS[currentProduct]}) مع الإبقاء على المحورين الأول والثالث وتقييمات المنتجات الأخرى.`;
-    }
-
-    function resetEntireForm() {
-      document.getElementById("customer_name").value = "";
-      document.getElementById("activity").value = "";
-      document.getElementById("wa_from").value = "";
-      document.getElementById("city").value = "";
-      document.getElementById("notes").value = "";
-      document.getElementById("survey_date").valueAsDate = new Date();
-      clearAllEvaluatedProducts();
-    }
+    function clearCurrentProductSelection() { scoresByProduct[currentProduct] = createEmptyScoresForProduct(currentProduct); customizedProducts[currentProduct] = false; selectedForReport[currentProduct] = false; persistStateStore(currentProduct); renderForm(); calculateStats(); const statusBox = document.getElementById("statusBox"); statusBox.className = "status-msg status-ok"; statusBox.textContent = `↺ تم مسح تحديد بنود المحور الثاني لمنتج (${PRODUCT_LABELS[currentProduct]}) مع الإبقاء على المحورين الأول والثالث وتقييمات المنتجات الأخرى.`; }
+    
+    function resetEntireForm() { document.getElementById("customer_name").value = ""; document.getElementById("activity").value = ""; document.getElementById("wa_from").value = ""; document.getElementById("city").value = ""; document.getElementById("notes").value = ""; document.getElementById("survey_date").valueAsDate = new Date(); clearAllEvaluatedProducts(); }
 
     function updateProgressBar() {
-      const activeAxes = getAxesForProduct(currentProduct);
-      const activeItems = activeAxes.flatMap(a => a.items);
-      const total = activeItems.length;
-      let answered = 0;
-
-      activeItems.forEach(item => {
-        const selected = document.querySelector(`input[name="${item.key}"]:checked`);
-        if (selected) answered++;
-      });
-
-      const pct = total > 0 ? Math.round((answered / total) * 100) : 0;
-      const fillEl = document.getElementById("progressFill");
-      const textEl = document.getElementById("progressText");
-      if (fillEl) fillEl.style.width = `${pct}%`;
-      const statusIcon = answered === total ? "✅" : "⏳";
+      const activeAxes = getAxesForProduct(currentProduct); const activeItems = activeAxes.flatMap(a => a.items); const total = activeItems.length; let answered = 0;
+      activeItems.forEach(item => { const selected = document.querySelector(`input[name="${item.key}"]:checked`); if (selected) answered++; });
+      const pct = total > 0 ? Math.round((answered / total) * 100) : 0; const fillEl = document.getElementById("progressFill"); const textEl = document.getElementById("progressText");
+      if (fillEl) fillEl.style.width = `${pct}%`; const statusIcon = answered === total ? "✅" : "⏳";
       if (textEl) textEl.textContent = `${statusIcon} تم تقييم ${answered} من ${total} بنداً (${pct}%)`;
     }
 
-    function getShareUrlForProduct(productKey) {
-      try {
-        const url = new URL(window.location.href);
-        url.searchParams.set("product", productKey);
-        url.hash = productKey;
-        return url.toString();
-      } catch (_) {
-        return `${window.location.origin}${window.location.pathname}?product=${encodeURIComponent(productKey)}#${productKey}`;
-      }
-    }
-
-    function renderFallbackQrMatrix(container, text) {
-      const size = 176;
-      const cells = 21;
-      const cellSize = Math.floor(size / cells);
-      const offset = Math.floor((size - cells * cellSize) / 2);
-
-      let hash = 2166136261;
-      for (let i = 0; i < text.length; i++) {
-        hash ^= text.charCodeAt(i);
-        hash = Math.imul(hash, 16777619);
-      }
-
-      const isFinder = (r, c) => {
-        const topLeft = r < 7 && c < 7;
-        const topRight = r < 7 && c >= cells - 7;
-        const bottomLeft = r >= cells - 7 && c < 7;
-        return topLeft || topRight || bottomLeft;
-      };
-
-      const isFinderDark = (r, c) => {
-        const lr = r >= cells - 7 ? r - (cells - 7) : r;
-        const lc = c >= cells - 7 ? c - (cells - 7) : c;
-        if (lr === 0 || lr === 6 || lc === 0 || lc === 6) return true;
-        if (lr >= 2 && lr <= 4 && lc >= 2 && lc <= 4) return true;
-        return false;
-      };
-
-      let rects = `<rect width="${size}" height="${size}" fill="#ffffff"/>`;
-      for (let r = 0; r < cells; r++) {
-        for (let c = 0; c < cells; c++) {
-          let dark = false;
-          if (isFinder(r, c)) {
-            dark = isFinderDark(r, c);
-          } else {
-            const mix = (hash ^ Math.imul(r + 1, 73856093) ^ Math.imul(c + 1, 19349663)) >>> 0;
-            dark = (mix % 3) !== 0;
-          }
-          if (dark) {
-            const x = offset + c * cellSize;
-            const y = offset + r * cellSize;
-            rects += `<rect x="${x}" y="${y}" width="${cellSize}" height="${cellSize}" fill="#0f3b1e"/>`;
-          }
-        }
-      }
-
-      container.innerHTML = `<svg xmlns="http://www.w3.org/2000/svg" width="${size}" height="${size}" viewBox="0 0 ${size} ${size}" role="img" aria-label="رمز QR Code">${rects}</svg>`;
-    }
-
+    function getShareUrlForProduct(productKey) { try { const url = new URL(window.location.href); url.searchParams.set("product", productKey); url.hash = productKey; return url.toString(); } catch (_) { return `${window.location.origin}${window.location.pathname}?product=${encodeURIComponent(productKey)}#${productKey}`; } }
+    function renderFallbackQrMatrix(container, text) { const size = 176; const cells = 21; const cellSize = Math.floor(size / cells); const offset = Math.floor((size - cells * cellSize) / 2); let hash = 2166136261; for (let i = 0; i < text.length; i++) { hash ^= text.charCodeAt(i); hash = Math.imul(hash, 16777619); } const isFinder = (r, c) => { const topLeft = r < 7 && c < 7; const topRight = r < 7 && c >= cells - 7; const bottomLeft = r >= cells - 7 && c < 7; return topLeft || topRight || bottomLeft; }; const isFinderDark = (r, c) => { const lr = r >= cells - 7 ? r - (cells - 7) : r; const lc = c >= cells - 7 ? c - (cells - 7) : c; if (lr === 0 || lr === 6 || lc === 0 || lc === 6) return true; if (lr >= 2 && lr <= 4 && lc >= 2 && lc <= 4) return true; return false; }; let rects = `<rect width="${size}" height="${size}" fill="#ffffff"/>`; for (let r = 0; r < cells; r++) { for (let c = 0; c < cells; c++) { let dark = false; if (isFinder(r, c)) { dark = isFinderDark(r, c); } else { const mix = (hash ^ Math.imul(r + 1, 73856093) ^ Math.imul(c + 1, 19349663)) >>> 0; dark = (mix % 3) !== 0; } if (dark) { const x = offset + c * cellSize; const y = offset + r * cellSize; rects += `<rect x="${x}" y="${y}" width="${cellSize}" height="${cellSize}" fill="#0f3b1e"/>`; } } } container.innerHTML = `<svg xmlns="http://www.w3.org/2000/svg" width="${size}" height="${size}" viewBox="0 0 ${size} ${size}" role="img" aria-label="رمز QR Code">${rects}</svg>`; }
+    
     function renderQrCodeForCurrentProduct() {
-      const qrArea = document.getElementById("qrcodeRenderArea");
-      const emojiEl = document.getElementById("qrProductEmoji");
-      const nameEl = document.getElementById("qrProductName");
-      const captionEl = document.getElementById("qrCaptionText");
-
-      const fullLabel = PRODUCT_LABELS[currentProduct] || PRODUCT_LABELS.whole_frozen;
-      const shortName = fullLabel.split(" (")[0];
-      const emoji = PRODUCT_EMOJIS[currentProduct] || "📦";
-      const shareUrl = getShareUrlForProduct(currentProduct);
-
-      if (emojiEl) emojiEl.textContent = emoji;
-      if (nameEl) nameEl.textContent = fullLabel;
-      if (captionEl) captionEl.textContent = `ZAILCO — ${shortName}`;
-
-      if (!qrArea) return;
-      qrArea.innerHTML = "";
-
-      if (typeof window.QRCode === "function") {
-        try {
-          new window.QRCode(qrArea, {
-            text: shareUrl,
-            width: 176,
-            height: 176,
-            colorDark: "#0f3b1e",
-            colorLight: "#ffffff",
-            correctLevel: window.QRCode.CorrectLevel.M
-          });
-          return;
-        } catch (_) {
-          // الانتقال للمولد الاحتياطي في حال فشل التهيئة
-        }
-      }
-
+      const qrArea = document.getElementById("qrcodeRenderArea"); const emojiEl = document.getElementById("qrProductEmoji"); const nameEl = document.getElementById("qrProductName"); const captionEl = document.getElementById("qrCaptionText");
+      const fullLabel = PRODUCT_LABELS[currentProduct] || PRODUCT_LABELS.whole_frozen; const shortName = fullLabel.split(" (")[0]; const emoji = PRODUCT_EMOJIS[currentProduct] || "📦"; const shareUrl = getShareUrlForProduct(currentProduct);
+      if (emojiEl) emojiEl.textContent = emoji; if (nameEl) nameEl.textContent = fullLabel; if (captionEl) captionEl.textContent = `ZAILCO — ${shortName}`;
+      if (!qrArea) return; qrArea.innerHTML = "";
+      if (typeof window.QRCode === "function") { try { new window.QRCode(qrArea, { text: shareUrl, width: 176, height: 176, colorDark: "#0f3b1e", colorLight: "#ffffff", correctLevel: window.QRCode.CorrectLevel.M }); return; } catch (_) {} }
       renderFallbackQrMatrix(qrArea, shareUrl);
     }
 
     function selectProduct(productKey, updateUrl = true) {
-      if (!PRODUCT_LABELS[productKey]) return;
-      currentProduct = productKey;
-      syncTabs();
-      renderForm();
-      calculateStats();
-      renderQrCodeForCurrentProduct();
-
-      if (updateUrl) {
-        try {
-          const url = new URL(window.location.href);
-          url.searchParams.set("product", currentProduct);
-          url.hash = currentProduct;
-          window.history.replaceState({}, "", url);
-        } catch (_) {
-          // تجاهل خطأ تحديث المسار
-        }
-      }
+      if (!PRODUCT_LABELS[productKey]) return; currentProduct = productKey; syncTabs(); renderForm(); calculateStats(); renderQrCodeForCurrentProduct();
+      if (updateUrl) { try { const url = new URL(window.location.href); url.searchParams.set("product", currentProduct); url.hash = currentProduct; window.history.replaceState({}, "", url); } catch (_) {} }
     }
 
-    document.querySelectorAll(".tab-btn").forEach(btn => {
-      btn.addEventListener("click", () => {
-        selectProduct(btn.dataset.product, true);
-      });
-    });
+    document.querySelectorAll(".tab-btn").forEach(btn => { btn.addEventListener("click", () => { selectProduct(btn.dataset.product, true); }); });
+    window.addEventListener("hashchange", () => { const matched = resolveProductFromLocation(); if (matched && matched !== currentProduct) { selectProduct(matched, false); } });
 
-    window.addEventListener("hashchange", () => {
-      const matched = resolveProductFromLocation();
-      if (matched && matched !== currentProduct) {
-        selectProduct(matched, false);
-      }
-    });
-
-    function getProductsIncludedInReport() {
-      const productKeys = Object.keys(PRODUCT_LABELS);
-      const evaluatedKeys = productKeys.filter(k => Boolean(customizedProducts[k]));
-      const explicitlySelected = productKeys.filter(k => Boolean(selectedForReport[k]));
-
-      if (evaluatedKeys.length > 0 || explicitlySelected.length > 0) {
-        return Array.from(new Set([...evaluatedKeys, ...explicitlySelected]));
-      }
-
-      return [];
-    }
+    function getProductsIncludedInReport() { const productKeys = Object.keys(PRODUCT_LABELS); const evaluatedKeys = productKeys.filter(k => Boolean(customizedProducts[k])); const explicitlySelected = productKeys.filter(k => Boolean(selectedForReport[k])); if (evaluatedKeys.length > 0 || explicitlySelected.length > 0) { return Array.from(new Set([...evaluatedKeys, ...explicitlySelected])); } return []; }
 
     function collectData() {
-      const currentMetrics = computeProductMetrics(currentProduct);
-      const sharedMetrics = computeSharedAxesMetrics();
-      const includedKeys = getProductsIncludedInReport();
-
-      const productsPayload = {};
-      let sumProdAvg = 0;
-      let countProdAvg = 0;
-      let sumProdPct = 0;
-      let countProdPct = 0;
-      let sumOverallAvg = 0;
-      let countOverallAvg = 0;
-      let sumOverallPct = 0;
-      let countOverallPct = 0;
-
+      const currentMetrics = computeProductMetrics(currentProduct); const sharedMetrics = computeSharedAxesMetrics(); const includedKeys = getProductsIncludedInReport();
+      const productsPayload = {}; let sumProdAvg = 0; let countProdAvg = 0; let sumProdPct = 0; let countProdPct = 0; let sumOverallAvg = 0; let countOverallAvg = 0; let sumOverallPct = 0; let countOverallPct = 0;
       includedKeys.forEach(pKey => {
         const m = computeProductMetrics(pKey);
-        productsPayload[pKey] = {
-          product: pKey,
-          product_label: PRODUCT_LABELS[pKey],
-          is_evaluated: m.is_customized,
-          is_complete: m.is_product_complete,
-          answered_product_count: m.answered_product_count,
-          total_product_count: m.total_product_count,
-          product_avg_score: m.product_avg_score,
-          product_satisfaction_pct: m.product_satisfaction_pct,
-          avg_score: m.avg_score,
-          satisfaction_pct: m.satisfaction_pct,
-          product_scores: m.product_scores,
-          scores: m.scores
-        };
-        if (m.product_avg_score !== null) {
-          sumProdAvg += m.product_avg_score;
-          countProdAvg++;
-        }
-        if (m.product_satisfaction_pct !== null) {
-          sumProdPct += m.product_satisfaction_pct;
-          countProdPct++;
-        }
-        if (m.avg_score !== null) {
-          sumOverallAvg += m.avg_score;
-          countOverallAvg++;
-        }
-        if (m.satisfaction_pct !== null) {
-          sumOverallPct += m.satisfaction_pct;
-          countOverallPct++;
-        }
+        productsPayload[pKey] = { product: pKey, product_label: PRODUCT_LABELS[pKey], is_evaluated: m.is_customized, is_complete: m.is_product_complete, answered_product_count: m.answered_product_count, total_product_count: m.total_product_count, product_avg_score: m.product_avg_score, product_satisfaction_pct: m.product_satisfaction_pct, avg_score: m.avg_score, satisfaction_pct: m.satisfaction_pct, product_scores: m.product_scores, scores: m.scores };
+        if (m.product_avg_score !== null) { sumProdAvg += m.product_avg_score; countProdAvg++; } if (m.product_satisfaction_pct !== null) { sumProdPct += m.product_satisfaction_pct; countProdPct++; } if (m.avg_score !== null) { sumOverallAvg += m.avg_score; countOverallAvg++; } if (m.satisfaction_pct !== null) { sumOverallPct += m.satisfaction_pct; countOverallPct++; }
       });
-
-      const combinedProductsAvg = countProdAvg > 0 ? Number((sumProdAvg / countProdAvg).toFixed(2)) : null;
-      const combinedProductsPct = countProdPct > 0 ? Number((sumProdPct / countProdPct).toFixed(1)) : null;
-      const combinedAvg = countOverallAvg > 0 ? Number((sumOverallAvg / countOverallAvg).toFixed(2)) : null;
-      const combinedPct = countOverallPct > 0 ? Number((sumOverallPct / countOverallPct).toFixed(1)) : null;
-
-      // قائمة درجات موحدة متوافقة مع Google Apps Script لحفظ كل سؤال كسطر مستقل
-      const ratingsPayload = [];
-      SALES_AXIS.items.forEach(item => {
-        const value = sharedMetrics.scores[item.key];
-        if (isValidScore(value)) ratingsPayload.push({
-          key: item.key, label: item.label, axis: SALES_AXIS.title,
-          product: "مشترك", value: Number(value), description: SCORE_DESCRIPTIONS[value] || ""
-        });
-      });
-      STAFF_AXIS.items.forEach(item => {
-        const value = sharedMetrics.scores[item.key];
-        if (isValidScore(value)) ratingsPayload.push({
-          key: item.key, label: item.label, axis: STAFF_AXIS.title,
-          product: "مشترك", value: Number(value), description: SCORE_DESCRIPTIONS[value] || ""
-        });
-      });
-      includedKeys.forEach(pKey => {
-        const metrics = computeProductMetrics(pKey);
-        const axis = PRODUCT_AXES[pKey] || PRODUCT_AXES.whole_frozen;
-        axis.items.forEach(item => {
-          const value = metrics.product_scores[item.key];
-          if (isValidScore(value)) ratingsPayload.push({
-            key: item.key, label: item.label, axis: axis.title,
-            product: PRODUCT_LABELS[pKey], value: Number(value),
-            description: SCORE_DESCRIPTIONS[value] || ""
-          });
-        });
-      });
-
-      return {
-        received_at: new Date().toISOString(),
-        wa_from: document.getElementById("wa_from").value.trim(),
-        city: document.getElementById("city").value.trim(),
-        product: currentProduct,
-        product_label: PRODUCT_LABELS[currentProduct],
-        included_products: includedKeys,
-        included_products_count: includedKeys.length,
-        shared_axes_evaluated_once: true,
-        shared_scores: sharedMetrics.scores,
-        sales_avg_score: sharedMetrics.sales_avg_score,
-        staff_avg_score: sharedMetrics.staff_avg_score,
-        shared_avg_score: sharedMetrics.shared_avg_score,
-        shared_satisfaction_pct: sharedMetrics.shared_satisfaction_pct,
-        products_evaluations: productsPayload,
-        ratings: ratingsPayload,
-        customer_name: document.getElementById("customer_name").value.trim(),
-        activity: document.getElementById("activity").value.trim(),
-        source: "html_whatsapp_sheets_shared_axes_batch",
-        survey_date: document.getElementById("survey_date").value,
-        ...currentMetrics.scores,
-        product_avg_score: currentMetrics.product_avg_score,
-        product_satisfaction_pct: currentMetrics.product_satisfaction_pct,
-        avg_score: currentMetrics.avg_score,
-        satisfaction_pct: currentMetrics.satisfaction_pct,
-        combined_products_avg_score: combinedProductsAvg,
-        combined_products_satisfaction_pct: combinedProductsPct,
-        combined_avg_score: combinedAvg,
-        combined_satisfaction_pct: combinedPct,
-        notes: document.getElementById("notes").value.trim()
-      };
+      const combinedProductsAvg = countProdAvg > 0 ? Number((sumProdAvg / countProdAvg).toFixed(2)) : null; const combinedProductsPct = countProdPct > 0 ? Number((sumProdPct / countProdPct).toFixed(1)) : null; const combinedAvg = countOverallAvg > 0 ? Number((sumOverallAvg / countOverallAvg).toFixed(2)) : null; const combinedPct = countOverallPct > 0 ? Number((sumOverallPct / countOverallPct).toFixed(1)) : null;
+      return { received_at: new Date().toISOString(), wa_from: document.getElementById("wa_from").value.trim(), city: document.getElementById("city").value.trim(), product: currentProduct, product_label: PRODUCT_LABELS[currentProduct], included_products: includedKeys, included_products_count: includedKeys.length, shared_axes_evaluated_once: true, shared_scores: sharedMetrics.scores, sales_avg_score: sharedMetrics.sales_avg_score, staff_avg_score: sharedMetrics.staff_avg_score, shared_avg_score: sharedMetrics.shared_avg_score, shared_satisfaction_pct: sharedMetrics.shared_satisfaction_pct, products_evaluations: productsPayload, customer_name: document.getElementById("customer_name").value.trim(), activity: document.getElementById("activity").value.trim(), source: "html_whatsapp_sheets_shared_axes_batch", survey_date: document.getElementById("survey_date").value, ...currentMetrics.scores, product_avg_score: currentMetrics.product_avg_score, product_satisfaction_pct: currentMetrics.product_satisfaction_pct, avg_score: currentMetrics.avg_score, satisfaction_pct: currentMetrics.satisfaction_pct, combined_products_avg_score: combinedProductsAvg, combined_products_satisfaction_pct: combinedProductsPct, combined_avg_score: combinedAvg, combined_satisfaction_pct: combinedPct, notes: document.getElementById("notes").value.trim() };
     }
 
-    function getLevelText(avg) {
-      if (avg === null || avg === undefined || Number.isNaN(Number(avg))) return "بانتظار التقييم";
-      if (avg >= 4.5) return "ممتاز 🌟";
-      if (avg >= 3.5) return "جيد جداً 😊";
-      if (avg >= 2.5) return "جيد 👍";
-      if (avg >= 1.5) return "مقبول 🙂";
-      return "ضعيف 😕";
-    }
+    function getLevelText(avg) { if (avg === null || avg === undefined || Number.isNaN(Number(avg))) return "بانتظار التقييم"; if (avg >= 4.5) return "ممتاز 🌟"; if (avg >= 3.5) return "جيد جداً 😊"; if (avg >= 2.5) return "جيد 👍"; if (avg >= 1.5) return "مقبول 🙂"; return "ضعيف 😕"; }
 
     function calculateStats() {
-      const data = collectData();
-      document.getElementById("avgVal").textContent = data.avg_score !== null ? data.avg_score.toFixed(2) : "0.00";
-      document.getElementById("pctVal").textContent = data.satisfaction_pct !== null ? `${data.satisfaction_pct.toFixed(1)}%` : "0.0%";
-      document.getElementById("levelVal").textContent = getLevelText(data.avg_score);
+      const data = collectData(); document.getElementById("avgVal").textContent = data.avg_score !== null ? data.avg_score.toFixed(2) : "0.00"; document.getElementById("pctVal").textContent = data.satisfaction_pct !== null ? `${data.satisfaction_pct.toFixed(1)}%` : "0.0%"; document.getElementById("levelVal").textContent = getLevelText(data.avg_score);
     }
 
     function formatReportText(data) {
-      const includedKeys = getProductsIncludedInReport();
-      const sharedMetrics = computeSharedAxesMetrics();
-      const combinedAvgStr = data.combined_avg_score !== null ? `${data.combined_avg_score.toFixed(2)} / 5 (${getLevelText(data.combined_avg_score)})` : "غير مكتمل";
-      const combinedPctStr = data.combined_satisfaction_pct !== null ? `${data.combined_satisfaction_pct.toFixed(1)}%` : "0.0%";
-      const salesAvgStr = sharedMetrics.sales_avg_score !== null ? `${sharedMetrics.sales_avg_score.toFixed(2)} / 5` : "0.00";
-      const staffAvgStr = sharedMetrics.staff_avg_score !== null ? `${sharedMetrics.staff_avg_score.toFixed(2)} / 5` : "0.00";
-
-      const lines = [
-        "📋 *تقرير استبيان رضا العملاء الموحد — شركة الزيلعي (ZAILCO)*",
-        `👤 *العميل / المنشأة:* ${data.customer_name || "غير محدد"}`,
-        `🏪 *النشاط التجاري:* ${data.activity || "غير محدد"}`,
-        `📱 *رقم الجوال / الواتساب:* ${data.wa_from || "غير محدد"}`,
-        `🏙️ *المدينة:* ${data.city || "غير محدد"}`,
-        `📅 *تاريخ التقييم:* ${data.survey_date || "غير محدد"}`,
-        `📦 *عدد المنتجات المقيّمة في هذه الدفعة:* ${includedKeys.length}`,
-        `📊 *المتوسط العام المجمّع:* ${combinedAvgStr}`,
-        `📈 *نسبة الرضا المجمّعة:* ${combinedPctStr}`,
-        "========================================",
-        "🔒 *المحاور الثابتة (تُقيّم مرة واحدة):*",
-        `▸ *${SALES_AXIS.title}* — متوسط: *${salesAvgStr}*`
-      ];
-
-      let salesIdx = 1;
-      SALES_AXIS.items.forEach(item => {
-        const sVal = sharedMetrics.scores[item.key];
-        lines.push(`  ${salesIdx++}. ${item.label}: *${isValidScore(sVal) ? `${sVal}/5` : "غير مقيّم"}*`);
-      });
-
-      lines.push(`▸ *${STAFF_AXIS.title}* — متوسط: *${staffAvgStr}*`);
-      let staffIdx = 1;
-      STAFF_AXIS.items.forEach(item => {
-        const sVal = sharedMetrics.scores[item.key];
-        lines.push(`  ${staffIdx++}. ${item.label}: *${isValidScore(sVal) ? `${sVal}/5` : "غير مقيّم"}*`);
-      });
-
-      lines.push("========================================");
-      lines.push("📦 *المحور الثاني المتغير — تقييم المنتجات المحددة دفعة واحدة:*");
-
+      const includedKeys = getProductsIncludedInReport(); const sharedMetrics = computeSharedAxesMetrics(); const combinedAvgStr = data.combined_avg_score !== null ? `${data.combined_avg_score.toFixed(2)} / 5 (${getLevelText(data.combined_avg_score)})` : "غير مكتمل"; const combinedPctStr = data.combined_satisfaction_pct !== null ? `${data.combined_satisfaction_pct.toFixed(1)}%` : "0.0%"; const salesAvgStr = sharedMetrics.sales_avg_score !== null ? `${sharedMetrics.sales_avg_score.toFixed(2)} / 5` : "0.00"; const staffAvgStr = sharedMetrics.staff_avg_score !== null ? `${sharedMetrics.staff_avg_score.toFixed(2)} / 5` : "0.00";
+      const lines = [ "📋 *تقرير استبيان رضا العملاء الموحد — شركة الزيلعي (ZAILCO)*", `👤 *العميل / المنشأة:* ${data.customer_name || "غير محدد"}`, `🏪 *النشاط التجاري:* ${data.activity || "غير محدد"}`, `📱 *رقم الجوال / الواتساب:* ${data.wa_from || "غير محدد"}`, `🏙️ *المدينة:* ${data.city || "غير محدد"}`, `📅 *تاريخ التقييم:* ${data.survey_date || "غير محدد"}`, `📦 *عدد المنتجات المقيّمة في هذه الدفعة:* ${includedKeys.length}`, `📊 *المتوسط العام المجمّع:* ${combinedAvgStr}`, `📈 *نسبة الرضا المجمّعة:* ${combinedPctStr}`, "========================================", "🔒 *المحاور الثابتة (تُقيّم مرة واحدة):*", `▸ *${SALES_AXIS.title}* — متوسط: *${salesAvgStr}*` ];
+      let salesIdx = 1; SALES_AXIS.items.forEach(item => { const sVal = sharedMetrics.scores[item.key]; lines.push(`  ${salesIdx++}. ${item.label}: *${isValidScore(sVal) ? `${sVal}/5` : "غير مقيّم"}*`); });
+      lines.push(`▸ *${STAFF_AXIS.title}* — متوسط: *${staffAvgStr}*`); let staffIdx = 1; STAFF_AXIS.items.forEach(item => { const sVal = sharedMetrics.scores[item.key]; lines.push(`  ${staffIdx++}. ${item.label}: *${isValidScore(sVal) ? `${sVal}/5` : "غير مقيّم"}*`); });
+      lines.push("========================================"); lines.push("📦 *المحور الثاني المتغير — تقييم المنتجات المحددة دفعة واحدة:*");
       includedKeys.forEach((pKey, pIndex) => {
-        const prodMetrics = computeProductMetrics(pKey);
-        const prodAxis = PRODUCT_AXES[pKey] || PRODUCT_AXES.whole_frozen;
-        const emoji = PRODUCT_EMOJIS[pKey] || "📦";
-        const prodAvgStr = prodMetrics.product_avg_score !== null ? `${prodMetrics.product_avg_score.toFixed(2)} / 5 (${getLevelText(prodMetrics.product_avg_score)})` : "غير مقيّم";
-        const prodPctStr = prodMetrics.product_satisfaction_pct !== null ? `${prodMetrics.product_satisfaction_pct.toFixed(1)}%` : "0.0%";
-        const allAvgStr = prodMetrics.avg_score !== null ? `${prodMetrics.avg_score.toFixed(2)} / 5` : "0.00";
-        const allPctStr = prodMetrics.satisfaction_pct !== null ? `${prodMetrics.satisfaction_pct.toFixed(1)}%` : "0.0%";
-
-        lines.push(`${pIndex + 1}) ${emoji} *${PRODUCT_LABELS[pKey]}*`);
-        lines.push(`   • متوسط المحور الثاني (المنتج): *${prodAvgStr}* — نسبة الرضا: *${prodPctStr}*`);
-        lines.push(`   • المتوسط الشامل مع المحاور الثابتة: *${allAvgStr}* (${allPctStr})`);
-
-        let itemCounter = 1;
-        prodAxis.items.forEach(item => {
-          const val = prodMetrics.product_scores[item.key];
-          lines.push(`     ${itemCounter++}. ${item.label}: *${isValidScore(val) ? `${val}/5` : "غير مقيّم"}*`);
-        });
-
-        if (pIndex < includedKeys.length - 1) {
-          lines.push("----------------------------------------");
-        }
+        const prodMetrics = computeProductMetrics(pKey); const prodAxis = PRODUCT_AXES[pKey] || PRODUCT_AXES.whole_frozen; const emoji = PRODUCT_EMOJIS[pKey] || "📦"; const prodAvgStr = prodMetrics.product_avg_score !== null ? `${prodMetrics.product_avg_score.toFixed(2)} / 5 (${getLevelText(prodMetrics.product_avg_score)})` : "غير مقيّم"; const prodPctStr = prodMetrics.product_satisfaction_pct !== null ? `${prodMetrics.product_satisfaction_pct.toFixed(1)}%` : "0.0%"; const allAvgStr = prodMetrics.avg_score !== null ? `${prodMetrics.avg_score.toFixed(2)} / 5` : "0.00"; const allPctStr = prodMetrics.satisfaction_pct !== null ? `${prodMetrics.satisfaction_pct.toFixed(1)}%` : "0.0%";
+        lines.push(`${pIndex + 1}) ${emoji} *${PRODUCT_LABELS[pKey]}*`); lines.push(`   • متوسط المحور الثاني (المنتج): *${prodAvgStr}* — نسبة الرضا: *${prodPctStr}*`); lines.push(`   • المتوسط الشامل مع المحاور الثابتة: *${allAvgStr}* (${allPctStr})`);
+        let itemCounter = 1; prodAxis.items.forEach(item => { const val = prodMetrics.product_scores[item.key]; lines.push(`     ${itemCounter++}. ${item.label}: *${isValidScore(val) ? `${val}/5` : "غير مقيّم"}*`); });
+        if (pIndex < includedKeys.length - 1) { lines.push("----------------------------------------"); }
       });
-
-      if (data.notes) {
-        lines.push("========================================");
-        lines.push(`💬 *ملاحظات ومقترحات التطوير:* ${data.notes}`);
-      }
-
+      if (data.notes) { lines.push("========================================"); lines.push(`💬 *ملاحظات ومقترحات التطوير:* ${data.notes}`); }
       return lines.join("\n");
     }
 
     async function saveToGoogleSheets(data) {
-      if (!GOOGLE_SHEETS_WEBAPP_URL) {
-        return { sent: false, reason: "missing_url" };
-      }
-      try {
-        await fetch(GOOGLE_SHEETS_WEBAPP_URL, {
-          method: "POST",
-          mode: "no-cors",
-          headers: { "Content-Type": "text/plain;charset=utf-8" },
-          body: JSON.stringify(data)
-        });
-        return { sent: true };
-      } catch (err) {
-        return { sent: false, reason: err.message };
-      }
+      if (!GOOGLE_SHEETS_WEBAPP_URL) { return { sent: false, reason: "missing_url" }; }
+      try { await fetch(GOOGLE_SHEETS_WEBAPP_URL, { method: "POST", mode: "no-cors", headers: { "Content-Type": "text/plain;charset=utf-8" }, body: JSON.stringify(data) }); return { sent: true }; } catch (err) { return { sent: false, reason: err.message }; }
     }
 
     function validateSurveyBeforeSubmit(includedKeys) {
       if (!includedKeys || includedKeys.length === 0) {
-        showUnansweredHighlight = true;
-        renderForm();
-        const prodAxis = PRODUCT_AXES[currentProduct] || PRODUCT_AXES.whole_frozen;
-        const firstProdItem = prodAxis.items[0];
-        if (firstProdItem) {
-          const rowEl = document.getElementById(`row_${firstProdItem.key}`);
-          if (rowEl) rowEl.scrollIntoView({ behavior: "smooth", block: "center" });
-        }
+        showUnansweredHighlight = true; renderForm(); const prodAxis = PRODUCT_AXES[currentProduct] || PRODUCT_AXES.whole_frozen; const firstProdItem = prodAxis.items[0];
+        if (firstProdItem) { const rowEl = document.getElementById(`row_${firstProdItem.key}`); if (rowEl) rowEl.scrollIntoView({ behavior: "smooth", block: "center" }); }
         const shortName = (PRODUCT_LABELS[currentProduct] || "").split(" (")[0];
-        return {
-          valid: false,
-          message: `⚠️ يرجى تقييم منتج واحد على الأقل قبل الإرسال (ابدأ بتقييم بنود منتج ${shortName} أو اختر منتجاً آخر).`
-        };
+        return { valid: false, message: `⚠️ يرجى تقييم منتج واحد على الأقل قبل الإرسال (ابدأ بتقييم بنود منتج ${shortName} أو اختر منتجاً آخر).` };
       }
-
-      const sharedMetrics = computeSharedAxesMetrics();
-      const missingSharedCount = sharedMetrics.total_shared_count - sharedMetrics.answered_shared_count;
-
+      const sharedMetrics = computeSharedAxesMetrics(); const missingSharedCount = sharedMetrics.total_shared_count - sharedMetrics.answered_shared_count;
       if (missingSharedCount > 0) {
-        showUnansweredHighlight = true;
-        renderForm();
-        const firstMissingShared = [...SALES_AXIS.items, ...STAFF_AXIS.items].find(
-          item => !isValidScore(sharedAxisScores[item.key])
-        );
-        if (firstMissingShared) {
-          const rowEl = document.getElementById(`row_${firstMissingShared.key}`);
-          if (rowEl) rowEl.scrollIntoView({ behavior: "smooth", block: "center" });
-        }
-        return {
-          valid: false,
-          message: `⚠️ يرجى إكمال تقييم جميع بنود المحور الأول والمحور الثالث الثابتة (${missingSharedCount} بند متبقٍ).`
-        };
+        showUnansweredHighlight = true; renderForm(); const firstMissingShared = [...SALES_AXIS.items, ...STAFF_AXIS.items].find(item => !isValidScore(sharedAxisScores[item.key]));
+        if (firstMissingShared) { const rowEl = document.getElementById(`row_${firstMissingShared.key}`); if (rowEl) rowEl.scrollIntoView({ behavior: "smooth", block: "center" }); }
+        return { valid: false, message: `⚠️ يرجى إكمال تقييم جميع بنود المحور الأول والمحور الثالث الثابتة (${missingSharedCount} بند متبقٍ).` };
       }
-
       for (let i = 0; i < includedKeys.length; i++) {
-        const pKey = includedKeys[i];
-        const pMetrics = computeProductMetrics(pKey);
-        const missingProdCount = pMetrics.total_product_count - pMetrics.answered_product_count;
+        const pKey = includedKeys[i]; const pMetrics = computeProductMetrics(pKey); const missingProdCount = pMetrics.total_product_count - pMetrics.answered_product_count;
         if (missingProdCount > 0) {
-          showUnansweredHighlight = true;
-          if (currentProduct !== pKey) {
-            selectProduct(pKey, true);
-          } else {
-            renderForm();
-          }
-          const prodAxis = PRODUCT_AXES[pKey] || PRODUCT_AXES.whole_frozen;
-          const firstMissingProd = prodAxis.items.find(
-            item => !isValidScore((scoresByProduct[pKey] || {})[item.key])
-          );
-          if (firstMissingProd) {
-            const rowEl = document.getElementById(`row_${firstMissingProd.key}`);
-            if (rowEl) rowEl.scrollIntoView({ behavior: "smooth", block: "center" });
-          }
+          showUnansweredHighlight = true; if (currentProduct !== pKey) { selectProduct(pKey, true); } else { renderForm(); }
+          const prodAxis = PRODUCT_AXES[pKey] || PRODUCT_AXES.whole_frozen; const firstMissingProd = prodAxis.items.find(item => !isValidScore((scoresByProduct[pKey] || {})[item.key]));
+          if (firstMissingProd) { const rowEl = document.getElementById(`row_${firstMissingProd.key}`); if (rowEl) rowEl.scrollIntoView({ behavior: "smooth", block: "center" }); }
           const shortName = (PRODUCT_LABELS[pKey] || "").split(" (")[0];
-          return {
-            valid: false,
-            message: `⚠️ يرجى إكمال تقييم بنود المحور الثاني لمنتج (${shortName}) — متبقي ${missingProdCount} من ${pMetrics.total_product_count} بنود.`
-          };
+          return { valid: false, message: `⚠️ يرجى إكمال تقييم بنود المحور الثاني لمنتج (${shortName}) — متبقي ${missingProdCount} من ${pMetrics.total_product_count} بنود.` };
         }
       }
-
-      showUnansweredHighlight = false;
-      renderForm();
-      return { valid: true };
+      showUnansweredHighlight = false; renderForm(); return { valid: true };
     }
 
     async function submitSurvey() {
-      const statusBox = document.getElementById("statusBox");
-      const submitBtn = document.getElementById("submitBtn");
-      const data = collectData();
-      const includedKeys = data.included_products || getProductsIncludedInReport();
-      const includedCount = includedKeys.length;
-
-      if (!data.customer_name) {
-        statusBox.className = "status-msg status-warn";
-        statusBox.textContent = "⚠️ يرجى إدخال اسم العميل أو المنشأة قبل الإرسال.";
-        document.getElementById("customer_name").focus();
-        return;
-      }
-
+      const statusBox = document.getElementById("statusBox"); const submitBtn = document.getElementById("submitBtn"); const data = collectData(); const includedKeys = data.included_products || getProductsIncludedInReport(); const includedCount = includedKeys.length;
+      if (!data.customer_name) { statusBox.className = "status-msg status-warn"; statusBox.textContent = "⚠️ يرجى إدخال اسم العميل أو المنشأة قبل الإرسال."; document.getElementById("customer_name").focus(); return; }
       const validation = validateSurveyBeforeSubmit(includedKeys);
-      if (!validation.valid) {
-        statusBox.className = "status-msg status-warn";
-        statusBox.textContent = validation.message;
-        return;
-      }
-
+      if (!validation.valid) { statusBox.className = "status-msg status-warn"; statusBox.textContent = validation.message; return; }
       if (submitBtn) submitBtn.disabled = true;
-
       try {
         const sheetRes = await saveToGoogleSheets(data);
-        if (sheetRes.sent) {
-          statusBox.className = "status-msg status-ok";
-          statusBox.textContent = `تم إرسال طلب حفظ التقييم (${includedCount} منتجات) إلى Google Sheets. بسبب قيود المتصفح لا يمكن تأكيد الحفظ من هذه الصفحة؛ يرجى التحقق من ظهور صف جديد في الجدول. وسيُفتح واتساب برسالة جاهزة؛ اضغط إرسال لإيصال التقرير إلى ZAILCO.`;
-        } else {
-          statusBox.className = "status-msg status-warn";
-          statusBox.textContent = `تعذر إرسال طلب الحفظ إلى Google Sheets. سيُفتح واتساب برسالة جاهزة؛ أرسلها إلى ZAILCO، ثم تحقق من الجدول.`;
-        }
-
-        const reportText = formatReportText(data);
-        const cleanPhone = (RECEIVER_WHATSAPP || "").replace(/[^\d]/g, "");
-        const encodedText = encodeURIComponent(reportText);
-        const waUrl = cleanPhone
-          ? `https://wa.me/${cleanPhone}?text=${encodedText}`
-          : `https://wa.me/?text=${encodedText}`;
-
-        const openedWin = window.open(waUrl, "_blank", "noopener,noreferrer");
-        if (!openedWin) {
-          window.location.href = waUrl;
-        }
-      } finally {
-        if (submitBtn) submitBtn.disabled = false;
-      }
+        if (sheetRes.sent) { statusBox.className = "status-msg status-ok"; statusBox.textContent = `✅ تم حفظ التقييم الموحد (${includedCount} منتجات) في Google Sheets، وجارٍ فتح واتساب لإرسالها دفعة واحدة في رسالة واحدة...`; } else { statusBox.className = "status-msg status-warn"; statusBox.textContent = `⚠️ جارٍ فتح واتساب لإرسال (${includedCount} منتجات) دفعة واحدة — تعذر التحقق من اتصال Google Sheets.`; }
+        const reportText = formatReportText(data); const cleanPhone = (RECEIVER_WHATSAPP || "").replace(/[^\d]/g, ""); const encodedText = encodeURIComponent(reportText); const waUrl = cleanPhone ? `https://wa.me/${cleanPhone}?text=${encodedText}` : `https://wa.me/?text=${encodedText}`;
+        const openedWin = window.open(waUrl, "_blank", "noopener,noreferrer"); if (!openedWin) { window.location.href = waUrl; }
+      } finally { if (submitBtn) submitBtn.disabled = false; }
     }
 
-    syncTabs();
-    renderForm();
-    calculateStats();
-    window.addEventListener("load", () => {
-      renderQrCodeForCurrentProduct();
-    });
+    syncTabs(); renderForm(); calculateStats(); window.addEventListener("load", () => { renderQrCodeForCurrentProduct(); });
   </script>
 </body>
 </html>
